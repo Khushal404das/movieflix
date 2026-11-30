@@ -30,6 +30,8 @@ export default function AppShell({ children }) {
         pathname === "/search" ||
         pathname === "/classics" ||
         pathname.startsWith("/browse/") ||
+        pathname === "/watch" ||
+        pathname.startsWith("/watch/") ||
         pathname.startsWith("/platform/"))
   );
   const isLandingRoute = pathname === "/" || pathname === "/app" || pathname === "/download";
@@ -141,6 +143,8 @@ export default function AppShell({ children }) {
             url.pathname === "/search" ||
             url.pathname === "/classics" ||
             url.pathname.startsWith("/browse/") ||
+            url.pathname === "/watch" ||
+            url.pathname.startsWith("/watch/") ||
             url.pathname.startsWith("/platform/") ||
             url.pathname.startsWith("/movie/") ||
             url.pathname.startsWith("/tv/") ||
@@ -196,15 +200,18 @@ export default function AppShell({ children }) {
               <h4>Discover</h4>
               <a href="/browse/movie">Trending Movies</a>
               <a href="/browse/tv">Web Series</a>
+              <a href="/watch/movies-2026">New Movies 2026</a>
               <a href="/list">My Watchlist</a>
               <a href="/profile">My Account</a>
             </div>
             <div className="footer-col">
               <h4>Top Genres</h4>
-              <a href="/browse/movie?genre=28">Action & Adventure</a>
-              <a href="/browse/movie?genre=878">Sci-Fi & Cyberpunk</a>
-              <a href="/browse/tv?genre=10765">Fantasy Series</a>
-              <a href="/browse/movie?genre=16">Anime & Animation</a>
+              <a href="/watch/action-movies">Action Movies</a>
+              <a href="/watch/horror-movies">Horror Movies</a>
+              <a href="/watch/korean-dramas">Korean Dramas</a>
+              <a href="/watch/hindi-movies">Hindi Movies</a>
+              <a href="/watch/anime-series">Anime Series</a>
+              <a href="/watch">All Lists</a>
             </div>
             <div className="footer-col">
               <h4>Apps & Devices</h4>

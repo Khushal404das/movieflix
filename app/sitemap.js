@@ -1,5 +1,8 @@
 import { tmdb, getGenreList } from "@/lib/tmdb";
 import { SITE_URL, titlePath } from "@/lib/seo";
+import { COLLECTIONS } from "@/lib/collections";
+
+const PLATFORMS = ["netflix", "prime", "disney", "hbo", "hulu", "appletv", "paramount", "peacock", "crunchyroll", "amc", "mgm", "shudder"];
 
 // Rebuilt at most once a day. Lists the main pages, the genre pages, and a
 // title page for each currently trending, popular and top-rated movie and show.
@@ -26,6 +29,15 @@ export default async function sitemap() {
     { url: `${SITE_URL}/browse/tv`, changeFrequency: "daily", priority: 0.8 },
     { url: `${SITE_URL}/classics`, changeFrequency: "weekly", priority: 0.6 },
   ].map((p) => ({ ...p, lastModified: now }));
+
+  // List pages with readable URLs (genre, year, language) and platform pages.
+  pages.push({ url: `${SITE_URL}/watch`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
+  for (const c of COLLECTIONS) {
+    pages.push({ url: `${SITE_URL}/watch/${c.slug}`, lastModified: now, changeFrequency: "daily", priority: 0.8 });
+  }
+  for (const p of PLATFORMS) {
+    pages.push({ url: `${SITE_URL}/platform/${p}`, lastModified: now, changeFrequency: "weekly", priority: 0.6 });
+  }
 
   // Genre pages use TMDB's numeric genre ids, which is what /browse expects.
   const [movieGenres, tvGenres] = await Promise.all([getGenreList("movie"), getGenreList("tv")]);

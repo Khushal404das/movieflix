@@ -7,12 +7,13 @@
 - [Home](https://movieflix.stream/home): trending movies and series, Top 10 lists, new releases, Hindi, South Indian, anime, K-drama, comedy, romance, reality and documentary rows.
 - [Movies](https://movieflix.stream/browse/movie): browse all movies, filterable by genre.
 - [TV & web series](https://movieflix.stream/browse/tv): browse all series, filterable by genre.
+- [Lists](https://movieflix.stream/watch): the most popular movies and shows by genre, year and language, e.g. [horror movies](https://movieflix.stream/watch/horror-movies), [movies of 2026](https://movieflix.stream/watch/movies-2026), [Korean dramas](https://movieflix.stream/watch/korean-dramas), [Hindi movies](https://movieflix.stream/watch/hindi-movies), [anime series](https://movieflix.stream/watch/anime-series). Each list has a ranked top 10.
 - [Classics](https://movieflix.stream/classics): public-domain classic films from the Internet Archive.
 - [Get the app](https://movieflix.stream/app): install steps for computer, Android, iPhone and Android TV.
 
 ## Title pages
 
-Every movie has a page at `https://movieflix.stream/movie/{tmdb_id}` and every series at `https://movieflix.stream/tv/{tmdb_id}`, using The Movie Database (TMDB) ids. Each page lists the overview, release date, runtime or seasons, genres, cast, director or creators, TMDB rating, trailer and similar titles.
+Every movie has a page at `https://movieflix.stream/movie/{tmdb_id}` and every series at `https://movieflix.stream/tv/{tmdb_id}`, using The Movie Database (TMDB) ids. Each page lists the overview, release date, runtime or seasons, genres, cast, director or creators, TMDB rating, trailer, similar titles and short answers (where to watch, release date, runtime or seasons, cast, rating).
 
 ## Facts
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { img } from "@/lib/tmdb";
-import { titleJsonLd, jsonLdString, titlePath, playPath } from "@/lib/seo";
+import { titleJsonLd, titleFaqs, jsonLdString, titlePath, playPath } from "@/lib/seo";
+import { COLLECTIONS } from "@/lib/collections";
 
 // Server-rendered page about one movie or TV show: what search engines and
 // visitors arriving from search see at /movie/[id] and /tv/[id]. Clicks
@@ -49,6 +50,16 @@ export default function TitlePage({ type, d }) {
     rating && ["Rating", `${rating}/10 from ${d.vote_count.toLocaleString("en-US")} votes (TMDB)`],
     isTv && d.status && ["Status", d.status],
   ].filter((f) => f && f[1]);
+
+  const faqs = titleFaqs(type, d);
+  // List pages (/watch/...) for this title's genres, language and year.
+  const lists = COLLECTIONS.filter(
+    (c) =>
+      c.type === type &&
+      ((c.params.with_genres && genres.some((g) => g.id === c.params.with_genres) && !c.params.with_original_language) ||
+        (c.params.with_original_language === d.original_language && (!c.params.with_genres || genres.some((g) => g.id === c.params.with_genres))) ||
+        String(c.params.primary_release_year || c.params.first_air_date_year || "") === year)
+  ).slice(0, 8);
 
   return (
     <main className="tp-page">
@@ -173,6 +184,32 @@ export default function TitlePage({ type, d }) {
                 </li>
               );
             })}
+          </ul>
+        </section>
+      )}
+      {faqs.length > 0 && (
+        <section className="tp-section">
+          <h2 className="tp-h2">Questions about {name}</h2>
+          <div className="landing-faq-list">
+            {faqs.map(({ q, a }) => (
+              <details key={q} className="landing-faq-item">
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {lists.length > 0 && (
+        <section className="tp-section">
+          <h2 className="tp-h2">Browse similar lists</h2>
+          <ul className="col-links">
+            {lists.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/watch/${c.slug}`}>{c.name}</Link>
+              </li>
+            ))}
           </ul>
         </section>
       )}
