@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { tmdb, img } from "@/lib/tmdb";
 import { COLLECTIONS, getCollection, relatedCollections } from "@/lib/collections.mjs";
-import { SITE_URL, titlePath, jsonLdString, breadcrumbJsonLd } from "@/lib/seo";
+import { SITE_URL, SITE_OG_IMAGE, titlePath, jsonLdString, breadcrumbJsonLd } from "@/lib/seo";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqList, { faqPageJsonLd } from "@/components/FaqList";
 
@@ -30,11 +30,14 @@ export async function generateMetadata({ params }) {
   const c = getCollection(params.slug);
   if (!c) return { title: "Not found", robots: { index: false } };
   const path = `/watch/${c.slug}`;
+  // The same TMDB requests as the page, so they are made once.
+  const top = (await loadTitles(c)).find((x) => x.backdrop_path);
+  const image = top ? { url: img(top.backdrop_path, "w1280"), width: 1280, height: 720, alt: c.name } : SITE_OG_IMAGE;
   return {
     title: c.title,
     description: c.intro.slice(0, 158),
     alternates: { canonical: path },
-    openGraph: { type: "website", url: path, title: `${c.name} | MovieFlix`, description: c.intro },
+    openGraph: { type: "website", url: path, title: `${c.name} | MovieFlix`, description: c.intro, images: [image] },
   };
 }
 

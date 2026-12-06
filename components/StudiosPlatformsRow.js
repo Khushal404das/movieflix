@@ -150,7 +150,7 @@ export default function StudiosPlatformsRow() {
             ref={rowRef}
             onScroll={sync}
           >
-            {PLATFORMS.map((p) => (
+            {PLATFORMS.map((p, i) => (
               <Link
                 key={p.name}
                 href={p.href}
@@ -174,7 +174,7 @@ export default function StudiosPlatformsRow() {
                   aria-hidden="true"
                   width={220}
                   height={110}
-                  loading="lazy"
+                  loading={i < 4 ? "eager" : "lazy"}
                   className="platform-card-logo"
                   style={{ filter: p.logoFilter || undefined }}
                   unoptimized

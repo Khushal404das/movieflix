@@ -1,12 +1,12 @@
 import Landing from "./app/page";
 import { faqJsonLd } from "@/components/LandingFaq";
-import { jsonLdString } from "@/lib/seo";
+import { jsonLdString, SITE_OG_IMAGE } from "@/lib/seo";
 
 // The landing page. /app and /download show the same page and point search
 // engines here (see their own metadata).
 export const metadata = {
   alternates: { canonical: "/" },
-  openGraph: { url: "/" },
+  openGraph: { url: "/", images: [SITE_OG_IMAGE] },
 };
 
 export default function HomePage() {

@@ -1,6 +1,7 @@
 import "./globals.css";
 import { AuthProvider } from "@/lib/AuthContext";
 import AppShell from "@/components/AppShell";
+import { SITE_OG_IMAGE } from "@/lib/seo";
 
 export const viewport = {
   width: "device-width",
@@ -18,7 +19,7 @@ export const metadata = {
     template: "%s | MovieFlix",
   },
   description:
-    "Stream latest HD movies, trending TV shows, and popular web series online for free. Multiple high-speed servers, 4K Ultra HD quality, with no sign-up required on Web, Android & iOS.",
+    "Watch the latest HD movies, trending TV shows and web series online for free. No subscription, fast servers, on the web, Android and iOS.",
   keywords: [
     "watch movies online free",
     "movieflix",
@@ -49,13 +50,7 @@ export const metadata = {
     locale: "en_US",
     type: "website",
     images: [
-      {
-        url: `${SITE_URL}/og-image.jpg`,
-        width: 1200,
-        height: 630,
-        alt: "MovieFlix - Free HD Movies & Web Series Streaming",
-        type: "image/jpeg",
-      },
+      SITE_OG_IMAGE,
       {
         url: `${SITE_URL}/movieflix-logo.png`,
         width: 512,

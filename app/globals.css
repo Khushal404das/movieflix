@@ -818,6 +818,12 @@ img {
   z-index: 1000;
 }
 
+/* Portrait posters in rows are the size of the Top 10 posters:
+   .top10-item-wrap width × .top10-card-box share. */
+.row-item-wrapper.row-item-poster {
+  width: calc(clamp(210px, 18vw, 260px) * 0.5);
+}
+
 /* Row Slide Nav Chevron Buttons */
 .row-nav-arrow {
   position: absolute;
@@ -2997,6 +3003,9 @@ body.lights-off-active .player-section-wrapper {
   .top10-item-wrap {
     width: clamp(190px, 22vw, 240px);
   }
+  .row-item-wrapper.row-item-poster {
+    width: calc(clamp(190px, 22vw, 240px) * 0.5);
+  }
   .rank-digit {
     font-size: clamp(100px, 12vw, 140px);
   }
@@ -3207,11 +3216,21 @@ body.lights-off-active .player-section-wrapper {
     transform: none !important;
   }
 
+  /* Landscape cards: about two per screen, sized like the platform cards
+     (.platform-card-link), so the title and badge on the picture fit. */
+  .row-item-wrapper.row-item-wide {
+    width: calc((100vw - 2rem - 0.75rem) / 2.15);
+  }
+
   .top10-item-wrap {
     width: clamp(170px, 46vw, 210px);
     flex: 0 0 auto;
     scroll-snap-align: none;
     transform: none !important;
+  }
+
+  .row-item-wrapper.row-item-poster {
+    width: calc(clamp(170px, 46vw, 210px) * 0.55);
   }
 
   .netflix-card-item {
@@ -3228,10 +3247,8 @@ body.lights-off-active .player-section-wrapper {
     margin-left: -14px;
   }
 
-  .rank-digit {
-    font-size: clamp(80px, 20vw, 110px);
-    -webkit-text-stroke: 3px #555;
-  }
+  /* Top 10 numbers keep the tablet size and the desktop outline: smaller and
+     darker, most of each number disappeared behind its poster. */
 
   .row-nav-arrow {
     display: none; /* Native swipe gesture is better on mobile */
@@ -4796,6 +4813,14 @@ body.lights-off-active .player-section-wrapper {
   border-color: var(--netflix-red, #e50914);
   transform: scale(1.08);
   box-shadow: 0 0 12px rgba(229, 9, 20, 0.6);
+}
+
+/* Landscape row cards on large phones and small tablets, like .platform-card-link */
+@media (min-width: 480px) and (max-width: 768px) {
+  .row-item-wrapper.row-item-wide {
+    width: calc((100vw - 2rem - 0.75rem) / 2.65);
+    max-width: 180px;
+  }
 }
 
 /* Sign-in dialog on phones: a bottom sheet, framed like the player's

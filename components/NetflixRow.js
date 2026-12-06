@@ -10,7 +10,8 @@ export default function NetflixRow({
   items = [],
   isTop10 = false,
   seeAllHref,
-  backdropStyle = true
+  // Rows show portrait posters, like the Top 10 row; true gives landscape cards.
+  backdropStyle = false
 }) {
   const rowRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -96,7 +97,10 @@ export default function NetflixRow({
             }
 
             return (
-              <div key={(item.type || "m") + item.id} className="row-item-wrapper">
+              <div
+                key={(item.type || "m") + item.id}
+                className={`row-item-wrapper ${backdropStyle ? "row-item-wide" : "row-item-poster"}`}
+              >
                 <Card
                   href={`/${item.type || "movie"}/${item.id}`}
                   title={item.title}

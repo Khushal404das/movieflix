@@ -10,6 +10,8 @@ import {
   getNowPlaying
 } from "@/lib/tmdb";
 
+import { preload } from "react-dom";
+import { SITE_OG_IMAGE } from "@/lib/seo";
 import NetflixBillboard from "@/components/NetflixBillboard";
 import NetflixRow from "@/components/NetflixRow";
 import ContinueWatching from "@/components/ContinueWatching";
@@ -19,15 +21,16 @@ import HomeAnnouncement from "@/components/HomeAnnouncement";
 export const revalidate = 1800; // 30 minutes dynamic caching
 
 export const metadata = {
-  title: "Watch Online – Trending Movies, TV Series & Anime",
+  title: "Watch Trending Movies, Series & Anime Online",
   description: "Browse and stream trending HD movies, top TV shows, K-dramas, and dubbed anime on MovieFlix. Fast streaming with no subscription.",
   alternates: {
     canonical: "https://movieflix.stream/home",
   },
   openGraph: {
-    title: "Watch Online – Trending Movies, TV Series & Anime | MovieFlix",
+    title: "Watch Trending Movies, Series & Anime Online | MovieFlix",
     description: "Browse and stream trending HD movies, top TV shows, K-dramas, and dubbed anime on MovieFlix.",
     url: "https://movieflix.stream/home",
+    images: [SITE_OG_IMAGE],
   }
 };
 
@@ -80,6 +83,11 @@ export default async function StreamingHome() {
     billboardCandidates[0] ||
     trendingMovies.find((x) => x.backdrop && x.overview && x.overview.length > 30) ||
     trendingAll[0];
+
+  // The hero picture is a CSS background, which the browser finds late; it is
+  // the largest thing on the page, so ask for it first.
+  const heroImage = billboardItem?.backdrop || billboardItem?.poster;
+  if (heroImage) preload(heroImage, { as: "image", fetchPriority: "high" });
 
   return (
     <div className="netflix-home-view">
