@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { img } from "@/lib/tmdb";
 import { titleJsonLd, titleFaqs, jsonLdString, titlePath, playPath } from "@/lib/seo";
-import { COLLECTIONS } from "@/lib/collections";
+import { COLLECTIONS } from "@/lib/collections.mjs";
 
 // Server-rendered page about one movie or TV show: what search engines and
 // visitors arriving from search see at /movie/[id] and /tv/[id]. Clicks

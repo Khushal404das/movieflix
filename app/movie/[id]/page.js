@@ -1,5 +1,5 @@
 import { notFound, redirect } from "next/navigation";
-import { getTitle } from "@/lib/tmdb";
+import { getTitleForPage } from "@/lib/tmdb";
 import { titleMetadata, playPath } from "@/lib/seo";
 import { cameFromInsideSite } from "@/lib/fromSite";
 import TitlePage from "@/components/TitlePage";
@@ -7,7 +7,7 @@ import TitlePage from "@/components/TitlePage";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
-  const d = await getTitle("movie", params.id);
+  const d = await getTitleForPage("movie", params.id);
   if (!d) return { title: "Movie not found", robots: { index: false } };
   return titleMetadata("movie", d);
 }
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }) {
 export default async function MoviePage({ params }) {
   if (cameFromInsideSite()) redirect(playPath("movie", params.id));
 
-  const d = await getTitle("movie", params.id);
+  const d = await getTitleForPage("movie", params.id);
   if (!d) notFound();
   return <TitlePage type="movie" d={d} />;
 }

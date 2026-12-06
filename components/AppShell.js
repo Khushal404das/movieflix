@@ -201,6 +201,7 @@ export default function AppShell({ children }) {
               <a href="/browse/movie">Trending Movies</a>
               <a href="/browse/tv">Web Series</a>
               <a href="/watch/movies-2026">New Movies 2026</a>
+              <a href="/">About MovieFlix</a>
               <a href="/list">My Watchlist</a>
               <a href="/profile">My Account</a>
             </div>

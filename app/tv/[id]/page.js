@@ -1,5 +1,5 @@
 import { notFound, redirect } from "next/navigation";
-import { getTitle } from "@/lib/tmdb";
+import { getTitleForPage } from "@/lib/tmdb";
 import { titleMetadata, playPath } from "@/lib/seo";
 import { cameFromInsideSite } from "@/lib/fromSite";
 import TitlePage from "@/components/TitlePage";
@@ -7,7 +7,7 @@ import TitlePage from "@/components/TitlePage";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
-  const d = await getTitle("tv", params.id);
+  const d = await getTitleForPage("tv", params.id);
   if (!d) return { title: "Series not found", robots: { index: false } };
   return titleMetadata("tv", d);
 }
@@ -21,7 +21,7 @@ export default async function TvPage({ params, searchParams }) {
     redirect(playPath("tv", params.id, season, episode));
   }
 
-  const d = await getTitle("tv", params.id);
+  const d = await getTitleForPage("tv", params.id);
   if (!d) notFound();
   return <TitlePage type="tv" d={d} />;
 }

@@ -67,11 +67,15 @@ export default function AppPage() {
     }
   ];
 
+  // Each genre links to its list page (see lib/collections.mjs).
   const genresList = [
-    "DOCUMENTARY", "BIOGRAPHY", "MUSICAL", "ADVENTURE", "ANIME",
-    "DRAMA", "THRILLER", "ROMANCE", "HORROR", "SCI-FI",
-    "ACTION", "REALITY-TV", "FILM-NOIR", "COMEDY", "CRIME",
-    "GAME-SHOW", "WAR", "WESTERN", "FANTASY", "CLASSICS"
+    ["DOCUMENTARY", "/watch/documentary-movies"], ["HISTORY", "/watch/historical-movies"],
+    ["MUSIC", "/watch/music-movies"], ["ADVENTURE", "/watch/adventure-movies"], ["ANIME", "/watch/anime-series"],
+    ["DRAMA", "/watch/drama-movies"], ["THRILLER", "/watch/thriller-movies"], ["ROMANCE", "/watch/romantic-movies"],
+    ["HORROR", "/watch/horror-movies"], ["SCI-FI", "/watch/sci-fi-movies"], ["ACTION", "/watch/action-movies"],
+    ["REALITY TV", "/watch/reality-tv-shows"], ["K-DRAMA", "/watch/korean-dramas"], ["COMEDY", "/watch/comedy-movies"],
+    ["CRIME", "/watch/crime-movies"], ["HINDI", "/watch/hindi-movies"], ["WAR", "/watch/war-movies"],
+    ["WESTERN", "/watch/western-movies"], ["FANTASY", "/watch/fantasy-movies"], ["CLASSICS", "/classics"]
   ];
 
   return (
@@ -422,10 +426,10 @@ export default function AppPage() {
               <span className="tag-dot">📍</span> WATCH ANY GENRE
             </div>
             <div className="genre-cloud-tags">
-              {genresList.map((g, idx) => (
+              {genresList.map(([g, href], idx) => (
                 <Link
-                  key={idx}
-                  href={`/browse/movie?genre=${g.toLowerCase()}`}
+                  key={href}
+                  href={href}
                   className={`genre-cloud-item ${idx % 3 === 0 ? "accent-green" : (idx % 4 === 0 ? "accent-red" : "")}`}
                 >
                   {g}

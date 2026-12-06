@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getDiscover, getGenreList } from "@/lib/tmdb";
+import { genreCollection, LEGACY_GENRE_PATHS } from "@/lib/collections.mjs";
 import InfinitePlatformGrid from "@/components/InfinitePlatformGrid";
 
 export async function generateMetadata({ params, searchParams }) {
@@ -12,12 +13,14 @@ export async function generateMetadata({ params, searchParams }) {
     : "";
   const kind = isTv ? "TV & Web Series" : "Movies";
   const qs = new URLSearchParams({ ...(genre ? { genre } : {}), ...(page > 1 ? { page: String(page) } : {}) }).toString();
+  // A genre that has its own /watch list: that list is the page search engines should show.
+  const list = genre ? genreCollection(isTv ? "tv" : "movie", genre) : null;
   return {
     title: genreName ? `${genreName} ${kind}` : `Browse ${kind}`,
     description: genreName
       ? `Browse popular ${genreName.toLowerCase()} ${isTv ? "TV shows and web series" : "movies"} on MovieFlix, sorted by popularity.`
       : `Browse the most popular ${isTv ? "TV shows and web series" : "movies"} on MovieFlix, filterable by genre.`,
-    alternates: { canonical: `/browse/${params.type}${qs ? `?${qs}` : ""}` },
+    alternates: { canonical: list ? `/watch/${list.slug}` : `/browse/${params.type}${qs ? `?${qs}` : ""}` },
   };
 }
 
@@ -27,6 +30,11 @@ export default async function Browse({ params, searchParams }) {
 
   const page = Number(searchParams.page) || 1;
   const genre = searchParams.genre || "";
+
+  // Old links used genre words (?genre=horror), which TMDB doesn't understand.
+  if (genre && !/^\d+$/.test(genre)) {
+    permanentRedirect(LEGACY_GENRE_PATHS[String(genre).toLowerCase()] || `/browse/${type}`);
+  }
 
   const [genres, discoverData] = await Promise.all([
     getGenreList(type),

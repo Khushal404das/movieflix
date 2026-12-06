@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { tmdb, img } from "@/lib/tmdb";
-import { COLLECTIONS, getCollection, relatedCollections } from "@/lib/collections";
+import { COLLECTIONS, getCollection, relatedCollections } from "@/lib/collections.mjs";
 import { SITE_URL, titlePath, jsonLdString } from "@/lib/seo";
 
 // Server-rendered list pages (genre, year, language) for search engines and

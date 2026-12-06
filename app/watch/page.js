@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { COLLECTIONS } from "@/lib/collections";
+import { COLLECTIONS } from "@/lib/collections.mjs";
 
 // Index of every list page, so each one is a click away from a crawlable page.
 
