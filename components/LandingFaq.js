@@ -2,6 +2,8 @@
 // schema.org FAQPage data, so search engines and AI answer engines can quote
 // them directly.
 
+import FaqList, { faqPageJsonLd } from "@/components/FaqList";
+
 const FAQS = [
   {
     q: "Is MovieFlix free to use?",
@@ -33,15 +35,7 @@ const FAQS = [
   },
 ];
 
-export const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQS.map(({ q, a }) => ({
-    "@type": "Question",
-    name: q,
-    acceptedAnswer: { "@type": "Answer", text: a },
-  })),
-};
+export const faqJsonLd = { "@context": "https://schema.org", ...faqPageJsonLd(FAQS) };
 
 export default function LandingFaq() {
   return (
@@ -50,14 +44,7 @@ export default function LandingFaq() {
       <h2 id="landing-faq-title" className="section-title">
         Frequently asked questions
       </h2>
-      <div className="landing-faq-list">
-        {FAQS.map(({ q, a }) => (
-          <details key={q} className="landing-faq-item">
-            <summary>{q}</summary>
-            <p>{a}</p>
-          </details>
-        ))}
-      </div>
+      <FaqList faqs={FAQS} />
     </section>
   );
 }

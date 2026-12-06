@@ -2,7 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { tmdb, img } from "@/lib/tmdb";
 import { COLLECTIONS, getCollection, relatedCollections } from "@/lib/collections.mjs";
-import { SITE_URL, titlePath, jsonLdString } from "@/lib/seo";
+import { SITE_URL, titlePath, jsonLdString, breadcrumbJsonLd } from "@/lib/seo";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import FaqList, { faqPageJsonLd } from "@/components/FaqList";
 
 // Server-rendered list pages (genre, year, language) for search engines and
 // AI answer engines: an intro, a ranked top 10, a poster grid, an FAQ and
@@ -47,6 +49,11 @@ export default async function CollectionPage({ params }) {
   const top = titles.slice(0, 10);
   const kind = c.type === "tv" ? "shows" : "movies";
   const url = `${SITE_URL}/watch/${c.slug}`;
+  const trail = [
+    { name: "Home", href: "/home" },
+    { name: c.type === "tv" ? "TV Shows" : "Movies", href: `/browse/${c.type}` },
+    { name: c.name, href: `/watch/${c.slug}` },
+  ];
 
   const faqs = [
     top[0] && {
@@ -85,18 +92,8 @@ export default async function CollectionPage({ params }) {
           })),
         },
       },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: c.type === "tv" ? "TV Shows" : "Movies", item: `${SITE_URL}/browse/${c.type}` },
-          { "@type": "ListItem", position: 3, name: c.name, item: url },
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: faqs.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
-      },
+      breadcrumbJsonLd(trail),
+      faqPageJsonLd(faqs),
     ],
   };
 
@@ -104,13 +101,7 @@ export default async function CollectionPage({ params }) {
     <main className="tp-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
 
-      <nav className="tp-breadcrumb" aria-label="Breadcrumb">
-        <Link href="/home">Home</Link>
-        <span aria-hidden="true">/</span>
-        <Link href={`/browse/${c.type}`}>{c.type === "tv" ? "TV Shows" : "Movies"}</Link>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{c.name}</span>
-      </nav>
+      <Breadcrumbs trail={trail} />
 
       <h1 className="tp-title">{c.name}</h1>
       <p className="tp-overview">{c.intro}</p>
@@ -152,14 +143,7 @@ export default async function CollectionPage({ params }) {
 
       <section className="tp-section">
         <h2 className="tp-h2">Questions about {c.label}</h2>
-        <div className="landing-faq-list">
-          {faqs.map(({ q, a }) => (
-            <details key={q} className="landing-faq-item">
-              <summary>{q}</summary>
-              <p>{a}</p>
-            </details>
-          ))}
-        </div>
+        <FaqList faqs={faqs} />
       </section>
 
       <section className="tp-section">

@@ -32,6 +32,7 @@ export default function AppShell({ children }) {
         pathname.startsWith("/browse/") ||
         pathname === "/watch" ||
         pathname.startsWith("/watch/") ||
+        pathname.startsWith("/person/") ||
         pathname.startsWith("/platform/"))
   );
   const isLandingRoute = pathname === "/" || pathname === "/app" || pathname === "/download";
@@ -145,6 +146,7 @@ export default function AppShell({ children }) {
             url.pathname.startsWith("/browse/") ||
             url.pathname === "/watch" ||
             url.pathname.startsWith("/watch/") ||
+            url.pathname.startsWith("/person/") ||
             url.pathname.startsWith("/platform/") ||
             url.pathname.startsWith("/movie/") ||
             url.pathname.startsWith("/tv/") ||

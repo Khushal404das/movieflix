@@ -1,7 +1,19 @@
 import Link from "next/link";
 import { img } from "@/lib/tmdb";
-import { titleJsonLd, titleFaqs, jsonLdString, titlePath, playPath } from "@/lib/seo";
+import {
+  titleJsonLd,
+  titleFaqs,
+  titleTrail,
+  whereToWatch,
+  jsonLdString,
+  titlePath,
+  playPath,
+  seasonPath,
+  personPath,
+} from "@/lib/seo";
 import { COLLECTIONS } from "@/lib/collections.mjs";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import FaqList from "@/components/FaqList";
 
 // Server-rendered page about one movie or TV show: what search engines and
 // visitors arriving from search see at /movie/[id] and /tv/[id]. Clicks
@@ -67,13 +79,7 @@ export default function TitlePage({ type, d }) {
 
       {backdrop && <div className="tp-backdrop" style={{ backgroundImage: `url(${backdrop})` }} aria-hidden="true" />}
 
-      <nav className="tp-breadcrumb" aria-label="Breadcrumb">
-        <Link href="/home">Home</Link>
-        <span aria-hidden="true">/</span>
-        <Link href={`/browse/${isTv ? "tv" : "movie"}`}>{isTv ? "TV Shows" : "Movies"}</Link>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{name}</span>
-      </nav>
+      <Breadcrumbs trail={titleTrail(type, d)} />
 
       <section className="tp-hero">
         {poster && (
@@ -120,6 +126,9 @@ export default function TitlePage({ type, d }) {
             )}
           </div>
 
+          <h2 className="tp-h2">Where to watch {name}</h2>
+          <p className="tp-overview">{whereToWatch(type, d)}</p>
+
           <h2 className="tp-h2">Overview</h2>
           <p className="tp-overview">{d.overview || "No description is available for this title yet."}</p>
 
@@ -140,7 +149,9 @@ export default function TitlePage({ type, d }) {
           <ul className="tp-cast">
             {cast.map((c) => (
               <li key={c.credit_id || c.id}>
-                <strong>{c.name}</strong>
+                <strong>
+                  <Link href={personPath(c.id)}>{c.name}</Link>
+                </strong>
                 {c.character && <span>{c.character}</span>}
               </li>
             ))}
@@ -154,7 +165,7 @@ export default function TitlePage({ type, d }) {
           <ul className="tp-seasons">
             {seasons.map((s) => (
               <li key={s.id || s.season_number}>
-                <Link href={playPath(type, d.id, s.season_number, 1)}>
+                <Link href={seasonPath(d.id, s.season_number)}>
                   <strong>{s.name || `Season ${s.season_number}`}</strong>
                   <span>
                     {s.episode_count ? `${s.episode_count} episodes` : ""}
@@ -190,14 +201,7 @@ export default function TitlePage({ type, d }) {
       {faqs.length > 0 && (
         <section className="tp-section">
           <h2 className="tp-h2">Questions about {name}</h2>
-          <div className="landing-faq-list">
-            {faqs.map(({ q, a }) => (
-              <details key={q} className="landing-faq-item">
-                <summary>{q}</summary>
-                <p>{a}</p>
-              </details>
-            ))}
-          </div>
+          <FaqList faqs={faqs} />
         </section>
       )}
 

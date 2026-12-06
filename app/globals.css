@@ -3130,10 +3130,29 @@ body.lights-off-active .player-section-wrapper {
     height: 38px;
   }
 
+  /* An icon-only button on phones: the label stays for screen readers. */
   .btn-netflix-list {
     width: 38px;
     height: 38px;
     border-radius: 4px;
+    padding: 0 !important;
+    justify-content: center !important;
+    flex-shrink: 0;
+  }
+
+  .btn-netflix-list svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+  }
+
+  .btn-netflix-list span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 
   .billboard-side-badge {
@@ -4777,6 +4796,35 @@ body.lights-off-active .player-section-wrapper {
   border-color: var(--netflix-red, #e50914);
   transform: scale(1.08);
   box-shadow: 0 0 12px rgba(229, 9, 20, 0.6);
+}
+
+/* Sign-in dialog on phones: a bottom sheet, framed like the player's
+   (.vidbolt-sheet-container, .sheet-close-btn). */
+@media (max-width: 600px) {
+  .auth-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .auth-backdrop .auth-modal-card {
+    max-width: 100%;
+    border-radius: 18px 18px 0 0 !important;
+    border-bottom: none !important;
+    padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
+    animation: slideUpSheet 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .auth-close-btn {
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+  }
+
+  /* iOS Safari zooms the page into any input with text under 16px. */
+  .auth-input {
+    font-size: 16px;
+  }
 }
 
 /* Cloudflare Turnstile Box in Auth Modal */
@@ -11922,6 +11970,7 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
 
 .tp-play:focus-visible,
 .tp-secondary:focus-visible,
+.tp-cast a:focus-visible,
 .tp-seasons a:focus-visible,
 .tp-related a:focus-visible,
 .landing-faq-item summary:focus-visible {
@@ -11997,6 +12046,10 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
 .tp-cast li span {
   font-size: 13px;
   color: rgba(255, 255, 255, 0.6);
+}
+
+.tp-cast a:hover {
+  text-decoration: underline;
 }
 
 .tp-seasons {

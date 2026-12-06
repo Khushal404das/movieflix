@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { useAuth } from "@/lib/AuthContext";
-import TurnstileWidget from "./TurnstileWidget";
+import TurnstileWidget, { TURNSTILE_ENABLED } from "./TurnstileWidget";
 
 const PRESET_AVATARS = [
   "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80",
@@ -40,6 +40,9 @@ export default function AuthModal() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
+
+  // Without a Turnstile key there is no check to wait for.
+  const verified = !TURNSTILE_ENABLED || Boolean(turnstileToken);
 
   useEffect(() => {
     if (authModalMode) {
@@ -95,15 +98,17 @@ export default function AuthModal() {
 
   const handleGoogleSignIn = async () => {
     setError("");
-    setLoading(true);
 
-    if (!turnstileToken) {
-      setLoading(false);
+    if (!verified) {
       setError("Please complete the Cloudflare verification below.");
       return;
     }
 
-    await verifyTurnstileOnServer(turnstileToken);
+    // Google's popup has to open straight from the tap: phone browsers block
+    // a popup that waits for anything else first. So the token check is not
+    // awaited here.
+    setLoading(true);
+    if (TURNSTILE_ENABLED) verifyTurnstileOnServer(turnstileToken);
     const res = await signInWithGoogle();
     setLoading(false);
 
@@ -132,13 +137,13 @@ export default function AuthModal() {
       return;
     }
 
-    if (!turnstileToken) {
+    if (!verified) {
       setError("Please complete the Cloudflare verification below.");
       return;
     }
 
     setLoading(true);
-    await verifyTurnstileOnServer(turnstileToken);
+    if (TURNSTILE_ENABLED) await verifyTurnstileOnServer(turnstileToken);
 
     if (mode === "signin") {
       const res = await signInWithEmail(email, password);
@@ -238,8 +243,8 @@ export default function AuthModal() {
             type="button"
             className="auth-google-btn"
             onClick={handleGoogleSignIn}
-            disabled={loading || !turnstileToken}
-            title={!turnstileToken ? "Complete Cloudflare verification first" : "Sign in with Google"}
+            disabled={loading || !verified}
+            title={!verified ? "Complete Cloudflare verification first" : "Sign in with Google"}
           >
             <svg width="20" height="20" viewBox="0 0 24 24">
               <path
@@ -374,26 +379,28 @@ export default function AuthModal() {
             </div>
           )}
 
-          {/* Cloudflare Turnstile Human Verification */}
-          <div className="auth-turnstile-container">
-            <TurnstileWidget
-              resetTrigger={turnstileReset}
-              onVerify={(token) => {
-                setTurnstileToken(token);
-                setError("");
-              }}
-              onExpire={() => setTurnstileToken(null)}
-              onError={() => {
-                setTurnstileToken(`cf_fallback_${Date.now()}`);
-                setError("");
-              }}
-            />
-          </div>
+          {/* Cloudflare Turnstile human check (only when a real key is set) */}
+          {TURNSTILE_ENABLED && (
+            <div className="auth-turnstile-container">
+              <TurnstileWidget
+                resetTrigger={turnstileReset}
+                onVerify={(token) => {
+                  setTurnstileToken(token);
+                  setError("");
+                }}
+                onExpire={() => setTurnstileToken(null)}
+                onError={() => {
+                  setTurnstileToken(`cf_fallback_${Date.now()}`);
+                  setError("");
+                }}
+              />
+            </div>
+          )}
 
           <button
             type="submit"
             className="auth-submit-btn"
-            disabled={loading || !turnstileToken}
+            disabled={loading || !verified}
           >
             {loading ? (
               <span className="submit-spinner">Verifying...</span>
@@ -419,9 +426,6 @@ export default function AuthModal() {
           </div>
         )}
 
-        <div className="auth-footer-terms">
-          <span>Protected by Cloudflare. Human verification confirmed.</span>
-        </div>
       </div>
     </div>
   );

@@ -2,8 +2,9 @@
 // engines get the sitemap as a static file instead of a page the server has to
 // build from ~30 live TMDB requests on every visit.
 //
-// Lists the main pages, every /watch list, the platform pages and a title page
-// for each currently trending, popular and top-rated movie and show. No
+// Lists the main pages, every /watch list, the platform pages, a title page
+// for each currently trending, popular and top-rated movie and show, the
+// season pages of the most popular shows and the most popular people. No
 // <lastmod>: these pages have no reliable "last changed" date, and Google
 // ignores sitemaps whose dates are all the same.
 //
@@ -31,19 +32,27 @@ const LISTS = [
   ["tv", "/tv/on_the_air", 2],
 ];
 
-async function tmdb(path, page) {
-  const u = `https://api.themoviedb.org/3${path}?api_key=${KEY}&language=en-US&page=${page}`;
+// How many season and person pages to list. New pages go to search engines in
+// small batches, so their indexing can be watched before adding more.
+const SEASON_SHOWS = 25;
+const MAX_SEASON_PAGES = 100;
+const PEOPLE_PAGES = 5; // 20 people per page
+
+async function get(path, params = "") {
+  const u = `https://api.themoviedb.org/3${path}?api_key=${KEY}&language=en-US${params}`;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const res = await fetch(u, { signal: AbortSignal.timeout(10000) });
-      if (res.ok) return (await res.json()).results || [];
+      if (res.ok) return await res.json();
     } catch {
       // try again
     }
     await new Promise((r) => setTimeout(r, 500));
   }
-  return [];
+  return null;
 }
+
+const tmdb = async (path, page) => (await get(path, `&page=${page}`))?.results || [];
 
 const pages = [
   "/",
@@ -74,6 +83,33 @@ for (const batch of await Promise.all(requests)) {
   }
 }
 
+// Season pages for the most popular shows, a few shows at a time.
+const today = new Date().toISOString().slice(0, 10);
+const shows = pages.filter((p) => p.startsWith("/tv/")).slice(0, SEASON_SHOWS);
+let seasons = 0;
+for (let i = 0; i < shows.length && seasons < MAX_SEASON_PAGES; i += 5) {
+  const details = await Promise.all(shows.slice(i, i + 5).map((p) => get(p)));
+  for (const show of details) {
+    for (const s of show?.seasons || []) {
+      if (seasons >= MAX_SEASON_PAGES) break;
+      if (s.season_number < 1 || !s.episode_count || !s.air_date || s.air_date > today) continue;
+      pages.push(`/tv/${show.id}/season/${s.season_number}`);
+      seasons++;
+    }
+  }
+}
+
+// The most popular people.
+let people = 0;
+for (let page = 1; page <= PEOPLE_PAGES; page++) {
+  for (const person of await tmdb("/person/popular", page)) {
+    if (!person.id || person.adult || seen.has(`/person/${person.id}`)) continue;
+    seen.add(`/person/${person.id}`);
+    pages.push(`/person/${person.id}`);
+    people++;
+  }
+}
+
 if (titles === 0 && existsSync(OUT)) {
   console.warn("build-sitemap: TMDB returned no titles; keeping the existing public/sitemap.xml");
 } else {
@@ -83,5 +119,7 @@ if (titles === 0 && existsSync(OUT)) {
     pages.map((p) => `  <url><loc>${SITE_URL}${p === "/" ? "" : p}</loc></url>`).join("\n") +
     "\n</urlset>\n";
   writeFileSync(OUT, xml);
-  console.log(`build-sitemap: wrote ${pages.length} URLs (${titles} title pages) to public/sitemap.xml`);
+  console.log(
+    `build-sitemap: wrote ${pages.length} URLs (${titles} title, ${seasons} season and ${people} person pages) to public/sitemap.xml`
+  );
 }
