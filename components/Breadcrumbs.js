@@ -14,7 +14,7 @@ export default function Breadcrumbs({ trail }) {
           {i === trail.length - 1 ? (
             <span aria-current="page">{crumb.name}</span>
           ) : (
-            <Link href={crumb.href}>{crumb.name}</Link>
+            <Link prefetch={false} href={crumb.href}>{crumb.name}</Link>
           )}
         </Fragment>
       ))}

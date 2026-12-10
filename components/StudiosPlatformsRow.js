@@ -151,7 +151,7 @@ export default function StudiosPlatformsRow() {
             onScroll={sync}
           >
             {PLATFORMS.map((p, i) => (
-              <Link
+              <Link prefetch={false}
                 key={p.name}
                 href={p.href}
                 className="platform-card-link"

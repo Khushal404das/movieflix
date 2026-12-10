@@ -136,7 +136,7 @@ export default async function PersonPage({ params }) {
           <ul className="tp-related">
             {items.map((c) => (
               <li key={`${c.media_type}-${c.id}`}>
-                <Link href={titlePath(c.media_type, c.id)}>
+                <Link prefetch={false} href={titlePath(c.media_type, c.id)}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={img(c.poster_path, "w342")} alt={`${nameOf(c)} poster`} width={171} height={256} loading="lazy" />
                   <span>{nameOf(c)}</span>

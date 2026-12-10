@@ -102,7 +102,7 @@ export default function InfinitePlatformGrid({
       ) : (
         <div className="empty-state-box">
           <p>No titles found for this filter.</p>
-          <Link href={platformId ? `/platform/${platformId}` : `/browse/${mediaType}`} className="btn-primary">
+          <Link prefetch={false} href={platformId ? `/platform/${platformId}` : `/browse/${mediaType}`} className="btn-primary">
             Clear Filters
           </Link>
         </div>

@@ -12,7 +12,7 @@ export default async function TitleDetail({ type = "movie", id, season = 1, epis
         <div className="empty-state-box">
           <h2>Title not found</h2>
           <p>The requested {type === "tv" ? "TV series" : "movie"} could not be loaded.</p>
-          <Link href="/" className="btn-primary">Return to Home</Link>
+          <Link prefetch={false} href="/" className="btn-primary">Return to Home</Link>
         </div>
       </main>
     );
@@ -87,7 +87,7 @@ export default async function TitleDetail({ type = "movie", id, season = 1, epis
 
               <div className="genre-tags-list">
                 {(d.genres || []).map((g) => (
-                  <Link key={g.id || g.name} href={`/browse/${type}?genre=${g.id || g.name}`} className="genre-tag">
+                  <Link prefetch={false} key={g.id || g.name} href={`/browse/${type}?genre=${g.id || g.name}`} className="genre-tag">
                     {g.name}
                   </Link>
                 ))}

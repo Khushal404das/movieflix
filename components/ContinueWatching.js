@@ -56,7 +56,7 @@ export default function ContinueWatching() {
         <div className="row-items-scroll" ref={rowRef}>
           {history.map((item) => (
             <div key={item.id} className="continue-card-item">
-              <Link
+              <Link prefetch={false}
                 href={
                   item.href?.startsWith("/play")
                     ? item.href

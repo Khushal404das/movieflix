@@ -144,8 +144,8 @@ export default function MyListPage() {
                 : "Titles you stream will automatically appear here so you can continue where you left off."}
             </p>
             <div className="chips-row" style={{ marginTop: "18px" }}>
-              <Link href="/browse/movie" className="btn-primary">Browse Movies</Link>
-              <Link href="/browse/tv" className="btn-primary" style={{ background: "rgba(255,255,255,0.1)", color: "#fff" }}>Browse Web Series</Link>
+              <Link prefetch={false} href="/browse/movie" className="btn-primary">Browse Movies</Link>
+              <Link prefetch={false} href="/browse/tv" className="btn-primary" style={{ background: "rgba(255,255,255,0.1)", color: "#fff" }}>Browse Web Series</Link>
             </div>
           </div>
         )

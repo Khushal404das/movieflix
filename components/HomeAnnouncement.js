@@ -57,7 +57,7 @@ export default function HomeAnnouncement() {
           <DiscordIcon size={16} />
           <span>Join Discord</span>
         </a>
-        <Link href="/app" className="home-announcement-btn">
+        <Link prefetch={false} href="/app" className="home-announcement-btn">
           Get the app
         </Link>
       </div>

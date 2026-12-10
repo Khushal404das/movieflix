@@ -32,7 +32,7 @@ export default function WatchIndex() {
           <ul className="col-links">
             {COLLECTIONS.filter((c) => c.group === g).map((c) => (
               <li key={c.slug}>
-                <Link href={`/watch/${c.slug}`}>{c.name}</Link>
+                <Link prefetch={false} href={`/watch/${c.slug}`}>{c.name}</Link>
               </li>
             ))}
           </ul>

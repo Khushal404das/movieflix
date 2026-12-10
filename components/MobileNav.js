@@ -74,7 +74,7 @@ export default function MobileNav() {
           <Link
             key={item.href}
             href={item.href}
-            prefetch={true}
+            prefetch={false}
             className={`mobile-tab-btn ${isActive ? "active" : ""}`}
           >
             <div className="tab-icon-wrap">

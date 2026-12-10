@@ -97,7 +97,7 @@ export default function Card({
 
   return (
     <div ref={cardRef} className={`netflix-card-item ${isWide ? "wide-card" : ""}`} onMouseEnter={handleCardMouseEnter} onMouseLeave={handleCardMouseLeave}>
-      <Link href={href} prefetch={true} className="netflix-card-link" onClick={handleCardClick}>
+      <Link href={href} prefetch={false} className="netflix-card-link" onClick={handleCardClick}>
         {/* Base Card Poster Display */}
         <div className="netflix-card-media">
           {poster && !imgError ? (

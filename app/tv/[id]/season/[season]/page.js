@@ -99,7 +99,7 @@ export default async function SeasonPage({ params }) {
           </div>
 
           <div className="tp-actions">
-            <Link href={playPath("tv", show.id, n, 1)} className="tp-play">
+            <Link prefetch={false} href={playPath("tv", show.id, n, 1)} className="tp-play">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M8 5v14l11-7z" />
               </svg>
@@ -135,7 +135,7 @@ export default async function SeasonPage({ params }) {
           <ol className="col-top10">
             {episodes.map((e) => (
               <li key={e.id || e.episode_number} value={e.episode_number}>
-                <Link href={playPath("tv", show.id, n, e.episode_number)}>
+                <Link prefetch={false} href={playPath("tv", show.id, n, e.episode_number)}>
                   <strong>{e.name || `Episode ${e.episode_number}`}</strong>
                 </Link>
                 {(e.air_date || e.runtime > 0) && (
@@ -158,7 +158,7 @@ export default async function SeasonPage({ params }) {
             {cast.map((c) => (
               <li key={c.credit_id || c.id}>
                 <strong>
-                  <Link href={personPath(c.id)}>{c.name}</Link>
+                  <Link prefetch={false} href={personPath(c.id)}>{c.name}</Link>
                 </strong>
                 {c.character && <span>{c.character}</span>}
               </li>
@@ -173,7 +173,7 @@ export default async function SeasonPage({ params }) {
           <ul className="col-links">
             {otherSeasons.map((s) => (
               <li key={s.id || s.season_number}>
-                <Link href={seasonPath(show.id, s.season_number)}>{s.name || `Season ${s.season_number}`}</Link>
+                <Link prefetch={false} href={seasonPath(show.id, s.season_number)}>{s.name || `Season ${s.season_number}`}</Link>
               </li>
             ))}
           </ul>

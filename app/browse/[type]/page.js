@@ -68,14 +68,14 @@ export default async function Browse({ params, searchParams }) {
       {/* Genre Filter Chips */}
       <div className="browse-filters-section">
         <div className="filter-chips-wrapper">
-          <Link
+          <Link prefetch={false}
             className={`filter-chip ${!genre ? "active" : ""}`}
             href={buildUrl(1, "")}
           >
             All Genres
           </Link>
           {genres.map((g) => (
-            <Link
+            <Link prefetch={false}
               key={g.id}
               className={`filter-chip ${String(genre) === String(g.id) ? "active" : ""}`}
               href={buildUrl(1, g.id)}

@@ -115,7 +115,7 @@ export default async function CollectionPage({ params }) {
           <ol className="col-top10">
             {top.map((x) => (
               <li key={x.id}>
-                <Link href={titlePath(c.type, x.id)}>
+                <Link prefetch={false} href={titlePath(c.type, x.id)}>
                   <strong>{nameOf(x)}</strong>
                   {yearOf(x) && <span> ({yearOf(x)})</span>}
                 </Link>
@@ -133,7 +133,7 @@ export default async function CollectionPage({ params }) {
           <ul className="tp-related">
             {titles.slice(10).map((x) => (
               <li key={x.id}>
-                <Link href={titlePath(c.type, x.id)}>
+                <Link prefetch={false} href={titlePath(c.type, x.id)}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={img(x.poster_path, "w342")} alt={`${nameOf(x)} poster`} width={171} height={256} loading="lazy" />
                   <span>{nameOf(x)}</span>
@@ -154,7 +154,7 @@ export default async function CollectionPage({ params }) {
         <ul className="col-links">
           {relatedCollections(c).map((r) => (
             <li key={r.slug}>
-              <Link href={`/watch/${r.slug}`}>{r.name}</Link>
+              <Link prefetch={false} href={`/watch/${r.slug}`}>{r.name}</Link>
             </li>
           ))}
         </ul>

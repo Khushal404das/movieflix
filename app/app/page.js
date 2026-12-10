@@ -201,7 +201,7 @@ export default function AppPage() {
                   </p>
                   
                   <div className="download-action-group">
-                    <Link href="/home" className="btn-device-action primary-download">
+                    <Link prefetch={false} href="/home" className="btn-device-action primary-download">
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                         <polygon points="6 3 20 12 6 21 6 3"/>
                       </svg>
@@ -346,7 +346,7 @@ export default function AppPage() {
                       </div>
                     </a>
 
-                    <Link href="/home" className="btn-device-action" style={{
+                    <Link prefetch={false} href="/home" className="btn-device-action" style={{
                       display: "flex",
                       alignItems: "center",
                       gap: "14px",
@@ -427,7 +427,7 @@ export default function AppPage() {
             </div>
             <div className="genre-cloud-tags">
               {genresList.map(([g, href], idx) => (
-                <Link
+                <Link prefetch={false}
                   key={href}
                   href={href}
                   className={`genre-cloud-item ${idx % 3 === 0 ? "accent-green" : (idx % 4 === 0 ? "accent-red" : "")}`}

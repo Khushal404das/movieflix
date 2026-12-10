@@ -58,20 +58,20 @@ export default async function Classics({ searchParams }) {
       ) : (
         <div className="empty-state-box">
           <p>No classic films found. Try a different search keyword.</p>
-          <Link href="/classics" className="btn-primary">View All Classics</Link>
+          <Link prefetch={false} href="/classics" className="btn-primary">View All Classics</Link>
         </div>
       )}
 
       {total > 24 && (
         <div className="pagination-bar">
           {page > 1 && (
-            <Link className="page-btn ghost" href={href(page - 1)}>
+            <Link prefetch={false} className="page-btn ghost" href={href(page - 1)}>
               &larr; Previous Page
             </Link>
           )}
           <span className="page-indicator">Page {page}</span>
           {page * 24 < total && (
-            <Link className="page-btn primary" href={href(page + 1)}>
+            <Link prefetch={false} className="page-btn primary" href={href(page + 1)}>
               Next Page &rarr;
             </Link>
           )}

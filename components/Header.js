@@ -108,7 +108,7 @@ export default function Header() {
       <div className="netflix-header-inner">
         {/* Left Side: Brand Logo + Primary Nav */}
         <div className="header-left">
-          <Link href="/home" className="netflix-brand-logo" aria-label="MovieFlix Home">
+          <Link prefetch={false} href="/home" className="netflix-brand-logo" aria-label="MovieFlix Home">
             <svg
               className="brand-logo-icon"
               width="28"
@@ -144,22 +144,22 @@ export default function Header() {
           </Link>
 
           <nav className="netflix-desktop-nav">
-            <Link href="/home" className={`netflix-nav-item ${pathname === "/home" ? "active" : ""}`}>
+            <Link prefetch={false} href="/home" className={`netflix-nav-item ${pathname === "/home" ? "active" : ""}`}>
               Home
             </Link>
-            <Link href="/browse/tv" className={`netflix-nav-item ${pathname === "/browse/tv" ? "active" : ""}`}>
+            <Link prefetch={false} href="/browse/tv" className={`netflix-nav-item ${pathname === "/browse/tv" ? "active" : ""}`}>
               TV Shows
             </Link>
-            <Link href="/browse/movie" className={`netflix-nav-item ${pathname === "/browse/movie" ? "active" : ""}`}>
+            <Link prefetch={false} href="/browse/movie" className={`netflix-nav-item ${pathname === "/browse/movie" ? "active" : ""}`}>
               Movies
             </Link>
-            <Link href="/browse/movie?genre=28" className={`netflix-nav-item ${pathname.includes("genre") ? "active" : ""}`}>
+            <Link prefetch={false} href="/browse/movie?genre=28" className={`netflix-nav-item ${pathname.includes("genre") ? "active" : ""}`}>
               Action & Sci-Fi
             </Link>
-            <Link href="/list" className={`netflix-nav-item ${pathname === "/list" ? "active" : ""}`}>
+            <Link prefetch={false} href="/list" className={`netflix-nav-item ${pathname === "/list" ? "active" : ""}`}>
               My List
             </Link>
-            <Link href="/app" className={`netflix-nav-item ${pathname === "/app" || pathname === "/" ? "active" : ""}`}>
+            <Link prefetch={false} href="/app" className={`netflix-nav-item ${pathname === "/app" || pathname === "/" ? "active" : ""}`}>
               Get App <span className="nav-app-pill">iOS / APK</span>
             </Link>
           </nav>
@@ -259,7 +259,7 @@ export default function Header() {
                     </button>
                   )}
 
-                  <Link
+                  <Link prefetch={false}
                     href="/list"
                     role="menuitem"
                     className="profile-menu-item"
@@ -271,7 +271,7 @@ export default function Header() {
                     <span>My Watchlist</span>
                   </Link>
 
-                  <Link
+                  <Link prefetch={false}
                     href="/profile"
                     role="menuitem"
                     className="profile-menu-item"
@@ -326,7 +326,7 @@ export default function Header() {
                 ) : suggestions.length > 0 ? (
                   <div className="search-popup-grid">
                     {suggestions.slice(0, 6).map((item) => (
-                      <Link
+                      <Link prefetch={false}
                         key={(item.type || "m") + item.id}
                         href={`/${item.type || "movie"}/${item.id}`}
                         className="popup-result-item"
@@ -396,7 +396,7 @@ export default function Header() {
 
                   <div className="profile-menu-divider" />
 
-                  <Link
+                  <Link prefetch={false}
                     href="/profile"
                     className="profile-menu-item"
                     onClick={() => setProfileDropdownOpen(false)}
@@ -408,7 +408,7 @@ export default function Header() {
                     <span>Account & Profile</span>
                   </Link>
 
-                  <Link
+                  <Link prefetch={false}
                     href="/list"
                     className="profile-menu-item"
                     onClick={() => setProfileDropdownOpen(false)}
@@ -499,20 +499,20 @@ export default function Header() {
             )}
 
             <div className="mobile-nav-links">
-              <Link href="/home" className="mobile-link" onClick={() => setMobileMenuOpen(false)}>Home</Link>
-              <Link href="/app" className="mobile-link highlight-download-link" onClick={() => setMobileMenuOpen(false)}>
+              <Link prefetch={false} href="/home" className="mobile-link" onClick={() => setMobileMenuOpen(false)}>Home</Link>
+              <Link prefetch={false} href="/app" className="mobile-link highlight-download-link" onClick={() => setMobileMenuOpen(false)}>
                 📲 Download App (APK / iOS)
               </Link>
-              <Link href="/browse/tv" className="mobile-link" onClick={() => setMobileMenuOpen(false)}>TV Shows</Link>
-              <Link href="/browse/movie" className="mobile-link" onClick={() => setMobileMenuOpen(false)}>Movies</Link>
-              <Link href="/browse/tv?genre=16" className="mobile-link" onClick={() => setMobileMenuOpen(false)}>⚡ Anime Series</Link>
-              <Link href="/browse/movie?genre=28" className="mobile-link" onClick={() => setMobileMenuOpen(false)}>Action & Adventure</Link>
-              <Link href="/browse/movie?genre=878" className="mobile-link" onClick={() => setMobileMenuOpen(false)}>Sci-Fi & Fantasy</Link>
-              <Link href="/list" className="mobile-link" onClick={() => setMobileMenuOpen(false)}>My List</Link>
+              <Link prefetch={false} href="/browse/tv" className="mobile-link" onClick={() => setMobileMenuOpen(false)}>TV Shows</Link>
+              <Link prefetch={false} href="/browse/movie" className="mobile-link" onClick={() => setMobileMenuOpen(false)}>Movies</Link>
+              <Link prefetch={false} href="/browse/tv?genre=16" className="mobile-link" onClick={() => setMobileMenuOpen(false)}>⚡ Anime Series</Link>
+              <Link prefetch={false} href="/browse/movie?genre=28" className="mobile-link" onClick={() => setMobileMenuOpen(false)}>Action & Adventure</Link>
+              <Link prefetch={false} href="/browse/movie?genre=878" className="mobile-link" onClick={() => setMobileMenuOpen(false)}>Sci-Fi & Fantasy</Link>
+              <Link prefetch={false} href="/list" className="mobile-link" onClick={() => setMobileMenuOpen(false)}>My List</Link>
               <DiscordLink className="mobile-link discord-link--drawer" onClick={() => setMobileMenuOpen(false)} />
               {user && (
                 <>
-                  <Link href="/profile" className="mobile-link" onClick={() => setMobileMenuOpen(false)}>My Profile & Settings</Link>
+                  <Link prefetch={false} href="/profile" className="mobile-link" onClick={() => setMobileMenuOpen(false)}>My Profile & Settings</Link>
                   <button
                     type="button"
                     className="mobile-link signout-link"

@@ -59,7 +59,7 @@ export default function ProfilePage() {
               Create Account
             </button>
           </div>
-          <Link href="/home" className="guest-back-link">
+          <Link prefetch={false} href="/home" className="guest-back-link">
             &larr; Back to Browse Movies
           </Link>
         </div>
@@ -242,7 +242,7 @@ export default function ProfilePage() {
 
         {/* Quick Navigation Cards */}
         <div className="profile-quick-grid">
-          <Link href="/list" className="profile-feature-card">
+          <Link prefetch={false} href="/list" className="profile-feature-card">
             <div className="feature-icon">🔖</div>
             <div className="feature-info">
               <h4>My Watchlist</h4>
@@ -251,7 +251,7 @@ export default function ProfilePage() {
             <span className="feature-arrow">&rarr;</span>
           </Link>
 
-          <Link href="/home" className="profile-feature-card">
+          <Link prefetch={false} href="/home" className="profile-feature-card">
             <div className="feature-icon">▶️</div>
             <div className="feature-info">
               <h4>Resume Streaming</h4>

@@ -108,7 +108,7 @@ export default function TitlePage({ type, d }) {
           </div>
 
           <div className="tp-actions">
-            <Link href={playPath(type, d.id, 1, 1)} className="tp-play">
+            <Link prefetch={false} href={playPath(type, d.id, 1, 1)} className="tp-play">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M8 5v14l11-7z" />
               </svg>
@@ -150,7 +150,7 @@ export default function TitlePage({ type, d }) {
             {cast.map((c) => (
               <li key={c.credit_id || c.id}>
                 <strong>
-                  <Link href={personPath(c.id)}>{c.name}</Link>
+                  <Link prefetch={false} href={personPath(c.id)}>{c.name}</Link>
                 </strong>
                 {c.character && <span>{c.character}</span>}
               </li>
@@ -165,7 +165,7 @@ export default function TitlePage({ type, d }) {
           <ul className="tp-seasons">
             {seasons.map((s) => (
               <li key={s.id || s.season_number}>
-                <Link href={seasonPath(d.id, s.season_number)}>
+                <Link prefetch={false} href={seasonPath(d.id, s.season_number)}>
                   <strong>{s.name || `Season ${s.season_number}`}</strong>
                   <span>
                     {s.episode_count ? `${s.episode_count} episodes` : ""}
@@ -187,7 +187,7 @@ export default function TitlePage({ type, d }) {
               const rName = r.title || r.name;
               return (
                 <li key={r.id}>
-                  <Link href={titlePath(rType, r.id)}>
+                  <Link prefetch={false} href={titlePath(rType, r.id)}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={img(r.poster_path, "w342")} alt={`${rName} poster`} width={171} height={256} loading="lazy" />
                     <span>{rName}</span>
@@ -211,7 +211,7 @@ export default function TitlePage({ type, d }) {
           <ul className="col-links">
             {lists.map((c) => (
               <li key={c.slug}>
-                <Link href={`/watch/${c.slug}`}>{c.name}</Link>
+                <Link prefetch={false} href={`/watch/${c.slug}`}>{c.name}</Link>
               </li>
             ))}
           </ul>

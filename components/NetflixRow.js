@@ -43,7 +43,7 @@ export default function NetflixRow({
         <div className="row-title-wrap">
           <h2 className="row-title">{title}</h2>
           {seeAllHref && (
-            <Link href={seeAllHref} prefetch={true} className="row-explore-link">
+            <Link href={seeAllHref} prefetch={false} className="row-explore-link">
               Explore All <span className="arrow">&gt;</span>
             </Link>
           )}

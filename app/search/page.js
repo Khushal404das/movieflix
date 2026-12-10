@@ -45,11 +45,11 @@ export default async function Search({ searchParams }) {
             <div className="empty-suggestions">
               <span>Popular searches:</span>
               <div className="chips-row">
-                <Link className="filter-chip" href="/search?q=Deadpool">Deadpool</Link>
-                <Link className="filter-chip" href="/search?q=Stranger Things">Stranger Things</Link>
-                <Link className="filter-chip" href="/search?q=Dune">Dune</Link>
-                <Link className="filter-chip" href="/search?q=Oppenheimer">Oppenheimer</Link>
-                <Link className="filter-chip" href="/search?q=Fallout">Fallout</Link>
+                <Link prefetch={false} className="filter-chip" href="/search?q=Deadpool">Deadpool</Link>
+                <Link prefetch={false} className="filter-chip" href="/search?q=Stranger Things">Stranger Things</Link>
+                <Link prefetch={false} className="filter-chip" href="/search?q=Dune">Dune</Link>
+                <Link prefetch={false} className="filter-chip" href="/search?q=Oppenheimer">Oppenheimer</Link>
+                <Link prefetch={false} className="filter-chip" href="/search?q=Fallout">Fallout</Link>
               </div>
             </div>
           </div>
