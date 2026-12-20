@@ -4,6 +4,10 @@ const nextConfig = {
   async headers() {
     return [
       {
+        source: "/api/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nosnippet" }],
+      },
+      {
         // Basic security headers on every page the server renders.
         source: "/:path*",
         headers: [

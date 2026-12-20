@@ -57,7 +57,7 @@ export default async function SeasonPage({ params }) {
   const faqs = seasonFaqs(show, season);
 
   const facts = [
-    ["Premiered", longDate(season.air_date)],
+    [season.air_date > new Date().toISOString().slice(0, 10) ? "Scheduled premiere" : "Premiered", longDate(season.air_date)],
     ["Episodes", episodes.length || null],
     lastAired && episodes.length > 1 && ["Latest episode", longDate(lastAired.air_date)],
     ["Genres", (show.genres || []).map((g) => g.name).join(", ")],
@@ -110,6 +110,10 @@ export default async function SeasonPage({ params }) {
           <h2 className="tp-h2">Where to watch {heading}</h2>
           <p className="tp-overview">{whereToWatch("tv", show, season)}</p>
 
+          <p className="catalog-source">
+            <a href={`https://www.themoviedb.org/tv/${show.id}/season/${n}`}>Season details on TMDB</a>
+            {" · "}<a href={`https://www.themoviedb.org/tv/${show.id}/watch`}>JustWatch listings via TMDB</a>
+          </p>
           <h2 className="tp-h2">Overview</h2>
           <p className="tp-overview">
             {season.overview ||

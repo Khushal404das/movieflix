@@ -24,6 +24,7 @@ export default function Card({
   const [imgError, setImgError] = useState(false);
 
   const handleCardMouseEnter = () => {
+    if (href.startsWith("/classics/")) return;
     if (!cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     window.dispatchEvent(
@@ -73,7 +74,7 @@ export default function Card({
   };
 
   const handleCardClick = (e) => {
-    if (!e.metaKey && !e.ctrlKey && e.button === 0) {
+    if (!href.startsWith("/classics/") && !e.metaKey && !e.ctrlKey && e.button === 0) {
       e.preventDefault();
       handleMoreInfoClick(e);
     }
@@ -103,6 +104,10 @@ export default function Card({
           {poster && !imgError ? (
             <img
               src={poster}
+              srcSet={poster.startsWith("https://image.tmdb.org/t/p/w500/")
+                ? `${poster.replace("/w500/", "/w185/")} 185w, ${poster.replace("/w500/", "/w342/")} 342w, ${poster} 500w`
+                : undefined}
+              sizes="(max-width: 600px) 38vw, (max-width: 1100px) 22vw, 210px"
               alt={title}
               width={300}
               height={450}

@@ -3,7 +3,7 @@ import { searchTitles, getTrending } from "@/lib/tmdb";
 import { TmdbCard } from "@/components/Card";
 
 export async function generateMetadata({ searchParams }) {
-  const q = searchParams.q?.trim() || "";
+  const q = String(searchParams.q || "").trim();
   return {
     title: q ? `Search results for "${q}"` : "Search Movies & Series",
     description: `Search across our entire library of movies, anime, and web series.`,
@@ -13,7 +13,7 @@ export async function generateMetadata({ searchParams }) {
 }
 
 export default async function Search({ searchParams }) {
-  const q = (searchParams.q || "").trim();
+  const q = String(searchParams.q || "").trim();
   const [items, trending] = await Promise.all([
     q ? searchTitles(q) : Promise.resolve([]),
     getTrending("all")

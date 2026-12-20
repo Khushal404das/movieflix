@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useRouter, usePathname } from "next/navigation";
+import { useState, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/AuthContext";
 import TurnstileWidget, { TURNSTILE_ENABLED } from "./TurnstileWidget";
 
@@ -15,9 +15,8 @@ const PRESET_AVATARS = [
 
 export default function AuthModal() {
   const router = useRouter();
-  const pathname = usePathname();
+  const dialog = useRef(null);
   const {
-    isAuthModalOpen,
     authModalMode,
     closeAuthModal,
     signInWithGoogle,
@@ -26,7 +25,7 @@ export default function AuthModal() {
     resetUserPassword
   } = useAuth();
 
-  const [mode, setMode] = useState("signin"); // "signin" | "signup" | "forgot"
+  const [mode, setMode] = useState(authModalMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
@@ -45,16 +44,10 @@ export default function AuthModal() {
   const verified = !TURNSTILE_ENABLED || Boolean(turnstileToken);
 
   useEffect(() => {
-    if (authModalMode) {
-      setMode(authModalMode);
-      setError("");
-      setSuccessMsg("");
-      setTurnstileToken(null);
-      setTurnstileReset((prev) => prev + 1);
-    }
-  }, [authModalMode, isAuthModalOpen]);
-
-  if (!isAuthModalOpen) return null;
+    const element = dialog.current;
+    element.showModal();
+    return () => element.close();
+  }, []);
 
   const handleTabChange = (newMode) => {
     setMode(newMode);
@@ -64,18 +57,8 @@ export default function AuthModal() {
     setTurnstileReset((prev) => prev + 1);
   };
 
-  const isPlayerRoute = Boolean(
-    pathname &&
-      (pathname.startsWith("/movie/") ||
-        pathname.startsWith("/tv/") ||
-        pathname.startsWith("/classics/"))
-  );
-
   const handleModalClose = () => {
     closeAuthModal();
-    if (!user && !isPlayerRoute && pathname !== "/" && pathname !== "/download" && pathname !== "/app") {
-      router.push("/");
-    }
   };
 
   // Real server-side validation of Cloudflare Turnstile token
@@ -184,7 +167,7 @@ export default function AuthModal() {
   };
 
   return (
-    <div className="auth-backdrop" onClick={handleModalClose}>
+    <dialog ref={dialog} aria-labelledby="auth-title" onCancel={handleModalClose} className="auth-backdrop" onClick={handleModalClose}>
       <div className="auth-modal-card" onClick={(e) => e.stopPropagation()}>
         {/* Close Button */}
         <button
@@ -196,23 +179,33 @@ export default function AuthModal() {
           &times;
         </button>
 
-        {/* Modal Header */}
+        {mode === "welcome" ? (
+          <div className="guest-welcome">
+            <div className="auth-logo">MOVIE<span className="accent">FLIX</span></div>
+            <h2 id="auth-title">Welcome to MovieFlix</h2>
+            <p>Sign in to access your profile, or start watching without an account.</p>
+            <button className="auth-submit-btn" onClick={() => handleTabChange("signin")}>Sign In</button>
+            <button className="guest-action" onClick={handleModalClose}>Continue as guest</button>
+          </div>
+        ) : (
+        <>
+
         <div className="auth-header">
           <div className="auth-logo">
             MOVIE<span className="accent">FLIX</span>
           </div>
-          <h2 className="auth-title">
+          <h2 id="auth-title" className="auth-title">
             {mode === "signin"
-              ? "Sign In to Continue"
+              ? "Welcome back"
               : mode === "signup"
               ? "Create Free Account"
               : "Reset Password"}
           </h2>
           <p className="auth-subtitle">
             {mode === "signin"
-              ? "Sign in to maintain your session & stream unlimited movies"
+              ? "Sign in to access your profile"
               : mode === "signup"
-              ? "Join MovieFlix to stream full HD movies on any device"
+              ? "Create your MovieFlix profile"
               : "Enter your registered email to receive a recovery link"}
           </p>
         </div>
@@ -426,7 +419,9 @@ export default function AuthModal() {
           </div>
         )}
 
+        </>
+        )}
       </div>
-    </div>
+    </dialog>
   );
 }

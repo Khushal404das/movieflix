@@ -12234,3 +12234,283 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
 .col-links a:hover { background: rgba(255, 255, 255, 0.12); }
 .col-links a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .col-group { margin-top: 32px; }
+
+/* First visit and account forms */
+body:has(dialog.auth-backdrop[open]) { overflow: hidden; }
+dialog.auth-backdrop {
+  margin: 0;
+  border: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  color: white;
+  background: rgb(4 5 9 / 66%);
+}
+dialog.auth-backdrop:not([open]) { display: none; }
+dialog.auth-backdrop::backdrop { background: transparent; }
+dialog .auth-modal-card {
+  background: radial-gradient(ellipse at 50% -20%, #531622, transparent 60%), #121217;
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+}
+.auth-modal-card .auth-logo {
+  font-size: 19px;
+  letter-spacing: .04em;
+  font-weight: 900;
+  margin-bottom: 16px;
+}
+.auth-logo .accent { color: #ff3344; }
+.guest-welcome { text-align: center; padding-top: 8px; }
+.guest-welcome h2 { font-size: clamp(22px, 5vw, 28px); letter-spacing: -.035em; }
+.guest-welcome p {
+  margin: 10px auto 24px;
+  max-width: 34ch;
+  color: #c6c5cd;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.guest-action, .guest-welcome .auth-submit-btn {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 10px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.guest-action {
+  margin-top: 10px;
+  background: #24242b;
+  border: 1px solid #45454e;
+  color: white;
+  cursor: pointer;
+}
+.guest-action:hover { background: #34343e; }
+
+/* Phone browsing: leave the top of the artwork clear and anchor copy below it. */
+@media (max-width: 767px) {
+  .netflix-home-view .netflix-billboard-hero {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding: clamp(172px, 52vw, 280px) 16px 16px;
+    overflow: hidden;
+    background: #101014;
+  }
+  .netflix-home-view .billboard-backdrop-img {
+    height: 80%;
+    background-position: center 25%;
+  }
+  .netflix-home-view .billboard-vignette-left { display: none; }
+  .netflix-home-view .billboard-vignette-bottom {
+    height: 100%;
+    background: linear-gradient(transparent 15%, #10101433 27%, #101014db 53%, #101014 80%);
+  }
+  .netflix-home-view .billboard-content {
+    inset: auto;
+    width: 100%;
+    margin: 0;
+    text-shadow: 0 1px 6px #0009;
+  }
+  .billboard-content .billboard-supplemental-msg,
+  .billboard-content .audio-lang-pill,
+  .billboard-content .top10-ribbon,
+  .billboard-content .n-logo-letter { display: none; }
+  .billboard-content .billboard-badge-row { gap: 10px; margin: 0 0 8px; }
+  .billboard-content .badge-text { font-size: 12px; letter-spacing: .14em; }
+  .billboard-content .billboard-title {
+    font-size: clamp(30px, 8.8vw, 42px);
+    line-height: 1.09;
+    letter-spacing: -.03em;
+    margin: 0 0 10px;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .billboard-content .billboard-meta-row { gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .billboard-content .billboard-meta-row > span { font-size: 13px; padding: 3px 7px !important; }
+  .billboard-content .billboard-overview {
+    font-size: 15px;
+    line-height: 1.45;
+    color: #eeeeF3;
+    margin: 0 0 16px;
+    -webkit-line-clamp: 2;
+  }
+  .billboard-content .billboard-actions { display: grid; grid-template-columns: 1fr 1.2fr 44px; gap: 8px; }
+  .billboard-content .billboard-actions > * {
+    height: 44px;
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    padding: 0;
+    font-size: 15px;
+    gap: 6px;
+    border-radius: 10px;
+    text-shadow: none;
+  }
+  .billboard-content .billboard-pagination-dots { margin-top: 16px; justify-content: center; gap: 5px; }
+  .billboard-content .billboard-dot { width: 12px; }
+  .billboard-content .billboard-dot.active { width: 26px; background: #ff3043; }
+  .netflix-home-view .row-title { font-size: 19px; letter-spacing: -.025em; }
+  .netflix-home-view .home-announcement {
+    padding: 4px 40px 4px 6px;
+    margin: 0 14px 22px;
+    border-radius: 12px;
+  }
+  .home-announcement-text, .home-announcement .community-verb { display: none; }
+  .home-announcement-actions { width: 100%; gap: 0; justify-content: space-evenly; }
+  .home-announcement .home-announcement-btn {
+    background: transparent;
+    border: none;
+    font-size: 13px;
+    min-height: 40px;
+    padding: 0 4px;
+    gap: 5px;
+  }
+  .home-announcement-btn--telegram svg { color: #63cdff; }
+  .home-announcement-btn--discord svg { color: #a0aaff; }
+  .home-announcement .home-announcement-close { inset: 50% 0 auto auto; transform: translateY(-50%); width: 40px; height: 40px; }
+}
+@media (max-width: 359px) {
+  .home-announcement-btn svg { display: none; }
+  .billboard-content .billboard-actions > * { font-size: 14px; }
+}
+
+/* Desktop browsing */
+@media (min-width: 768px) {
+  .netflix-home-view .netflix-billboard-hero {
+    height: auto;
+    min-height: clamp(540px, 67vh, 770px);
+    max-height: none;
+    padding: 112px clamp(20px, 4vw, 56px) 56px;
+    overflow: hidden;
+  }
+  .netflix-home-view .billboard-backdrop-img { background-position: center 32%; }
+  .netflix-home-view .billboard-vignette-left {
+    background: linear-gradient(90deg, #090a0ef5, #090a0ec4 30%, #090a0e33 65%, transparent);
+  }
+  .netflix-home-view .billboard-vignette-bottom {
+    height: 45%;
+    background: linear-gradient(transparent, #141414);
+  }
+  .netflix-home-view .billboard-content {
+    inset: auto;
+    max-width: min(680px, max(54vw, 510px));
+    margin: 0;
+  }
+  .billboard-content :is(.n-logo-letter, .top10-ribbon, .billboard-supplemental-msg, .audio-lang-pill),
+  .netflix-home-view .billboard-side-badge { display: none; }
+  .billboard-content .billboard-badge-row { gap: 16px; margin-bottom: 16px; }
+  .billboard-content .badge-text {
+    border-left: 3px solid #ff263b;
+    padding-left: 10px;
+    letter-spacing: .19em;
+    font-size: 13px;
+  }
+  .billboard-content .billboard-title {
+    font-size: clamp(44px, 4.6vw, 76px);
+    line-height: 1.04;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    margin-bottom: 18px;
+    text-shadow: 0 2px 14px #0005;
+  }
+  .billboard-content .billboard-meta-row { gap: 14px; margin-bottom: 14px; }
+  .billboard-content .billboard-meta-row > span {
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    backdrop-filter: none !important;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .billboard-content .billboard-meta-row > .duration-pill { order: -1; color: #fff; }
+  .billboard-content .billboard-meta-row > .age-rating-pill {
+    border: 1px solid #ffffff80 !important;
+    border-radius: 4px !important;
+    padding: 1px 6px !important;
+    font-size: 13px;
+  }
+  .billboard-content .billboard-overview {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    max-width: 54ch;
+    font-size: clamp(16px, 1.2vw, 19px);
+    line-height: 1.5;
+    color: #f1f1f4;
+    margin: 0 0 24px;
+  }
+  .billboard-content .billboard-actions { gap: 12px; }
+  .billboard-content .billboard-actions > * {
+    height: 48px;
+    font-size: 16px;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    padding: 0 20px;
+  }
+  .billboard-content .btn-netflix-play { min-width: 128px; justify-content: center; }
+  .billboard-content .billboard-pagination-dots { margin-top: 26px; gap: 6px; }
+  .billboard-content .billboard-dot { width: 18px; }
+  .billboard-content .billboard-dot.active { width: 36px; background: #ff263b; }
+  .netflix-home-view .netflix-rows-stack { margin-top: 0; }
+  .netflix-home-view .home-announcement {
+    padding: 4px 46px 4px 16px;
+    margin: 0 clamp(20px, 4vw, 56px) 24px;
+    gap: 12px;
+    border-radius: 10px;
+    background: #ffffff05;
+    border-color: #ffffff18;
+  }
+  .home-announcement-text { flex-basis: auto; }
+  .home-announcement-text strong { font-size: 14px; font-weight: 600; }
+  .home-announcement-text > span, .home-announcement .community-verb { display: none; }
+  .home-announcement-actions { gap: 12px; }
+  .home-announcement .home-announcement-btn {
+    background: none;
+    border: 0;
+    padding: 8px;
+    color: #e2e2e8;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .home-announcement .home-announcement-btn:hover { background: #ffffff12; color: white; }
+  .home-announcement-btn--telegram svg { color: #63cdff; }
+  .home-announcement-btn--discord svg { color: #a0aaff; }
+  .home-announcement .home-announcement-close { top: 50%; transform: translateY(-50%); right: 6px; }
+}
+
+/* Keep the account controls visible on laptop screens. */
+@media (min-width: 768px) and (max-width: 1200px) {
+  .netflix-header .nav-app-pill { display: none !important; }
+  .netflix-header .netflix-nav-item { padding-inline: 9px !important; }
+  .netflix-header .header-left { gap: 14px; }
+  .netflix-header .header-right { gap: 10px; }
+  .netflix-header .netflix-signin-nav-btn { white-space: nowrap; }
+}
+@media (min-width: 768px) and (max-width: 1000px) {
+  .netflix-header .logo-text-wrap { display: none !important; }
+  .netflix-header .netflix-nav-item { padding-inline: 6px !important; }
+}
+
+/* Catalog headings, citations and reading layout */
+.catalog-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.catalog-guide { max-width: 880px; margin-inline: auto; }
+.catalog-guide .tp-h2 { margin-top: 32px; scroll-margin-top: 96px; }
+.catalog-guide .tp-overview { line-height: 1.7; margin-bottom: 16px; }
+.catalog-source { font-size: 14px; color: #c5c5d0; margin: 12px 0; line-height: 1.6; }
+.catalog-guide a, .catalog-source a, .tp-overview a, .page-subtitle a, .platform-page-subtitle a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.billboard-title a, .previewModal-title-text a { color: inherit; }
+.pagination-bar { flex-wrap: wrap; }

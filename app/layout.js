@@ -1,7 +1,8 @@
 import "./globals.css";
+import { SITE_TITLE, SITE_DESCRIPTION } from "@/lib/site.mjs";
 import { AuthProvider } from "@/lib/AuthContext";
 import AppShell from "@/components/AppShell";
-import { SITE_OG_IMAGE } from "@/lib/seo";
+import { SITE_URL, SITE_OG_IMAGE, jsonLdString } from "@/lib/seo";
 
 export const viewport = {
   width: "device-width",
@@ -10,28 +11,17 @@ export const viewport = {
   themeColor: "#0a0a0c",
 };
 
-const SITE_URL = "https://movieflix.stream";
-
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "MovieFlix – Watch Free HD Movies & Web Series Online",
+    default: SITE_TITLE,
     template: "%s | MovieFlix",
   },
-  description:
-    "Watch the latest HD movies, trending TV shows and web series online for free. No subscription, fast servers, on the web, Android and iOS.",
-  keywords: [
-    "watch movies online free",
-    "movieflix",
-    "movieflix stream",
-    "free movies hd",
-    "stream web series online",
-    "watch tv shows free",
-    "streaming movies 4k",
-    "free streaming platform",
-    "watch series online hd",
-    "movieflix apk download"
-  ],
+  description: SITE_DESCRIPTION,
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
+  },
   authors: [{ name: "MovieFlix Team", url: SITE_URL }],
   creator: "MovieFlix",
   publisher: "MovieFlix",
@@ -43,31 +33,11 @@ export const metadata = {
     telephone: false,
   },
   openGraph: {
-    title: "MovieFlix – Watch Free HD Movies & Web Series Online",
-    description:
-      "Stream thousands of trending movies and TV series in 4K & 1080p for free. High-speed servers, no subscription needed.",
-    siteName: "MovieFlix",
-    locale: "en_US",
-    type: "website",
-    images: [
-      SITE_OG_IMAGE,
-      {
-        url: `${SITE_URL}/movieflix-logo.png`,
-        width: 512,
-        height: 512,
-        alt: "MovieFlix Logo",
-        type: "image/png",
-      },
-    ],
+    title: SITE_TITLE, description: SITE_DESCRIPTION, siteName: "MovieFlix",
+    locale: "en_US", type: "website", url: "/", images: [SITE_OG_IMAGE],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "MovieFlix – Watch Free HD Movies & Web Series Online",
-    description:
-      "Stream thousands of trending movies and TV series in 4K & 1080p for free. Fast streaming on Web, Android & iOS.",
-    images: [`${SITE_URL}/og-image.jpg`],
-    creator: "@movieflix",
-    site: "@movieflix",
+    card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION, images: [SITE_OG_IMAGE],
   },
   robots: {
     index: true,
@@ -95,7 +65,6 @@ export const metadata = {
   },
   manifest: "/manifest.json",
   other: {
-    "theme-color": "#0a0a0c",
     "mobile-web-app-capable": "yes",
     "apple-mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "black-translucent",
@@ -107,21 +76,19 @@ const jsonLdWebsite = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://movieflix.stream/#website",
-      "url": "https://movieflix.stream",
+      "@id": SITE_URL + "/#website",
+      "url": SITE_URL,
       "name": "MovieFlix",
-      // Names people search for (Search Console: "movieflix", "movie flix",
-      // "movieflix online", "movieflix website" ...) so Google ties them to this site.
-      "alternateName": ["Movie Flix", "MovieFlix Stream", "movieflix.stream", "MovieFlix Online", "MovieFlix Movies"],
-      "description": "Stream latest HD movies, TV shows, and trending web series online for free.",
+      "alternateName": "Movie Flix",
+      "description": SITE_DESCRIPTION,
       "publisher": {
-        "@id": "https://movieflix.stream/#organization"
+        "@id": SITE_URL + "/#organization"
       },
       "potentialAction": {
         "@type": "SearchAction",
         "target": {
           "@type": "EntryPoint",
-          "urlTemplate": "https://movieflix.stream/search?q={search_term_string}"
+          "urlTemplate": SITE_URL + "/search?q={search_term_string}"
         },
         "query-input": "required name=search_term_string"
       },
@@ -129,37 +96,25 @@ const jsonLdWebsite = {
     },
     {
       "@type": "Organization",
-      "@id": "https://movieflix.stream/#organization",
+      "@id": SITE_URL + "/#organization",
       "name": "MovieFlix",
-      "url": "https://movieflix.stream",
+      "url": SITE_URL,
       "logo": {
         "@type": "ImageObject",
-        "@id": "https://movieflix.stream/#logo",
-        "url": "https://movieflix.stream/movieflix-logo.png",
-        "contentUrl": "https://movieflix.stream/movieflix-logo.png",
+        "@id": SITE_URL + "/#logo",
+        "url": SITE_URL + "/movieflix-logo.png",
+        "contentUrl": SITE_URL + "/movieflix-logo.png",
         "width": 512,
         "height": 512,
         "caption": "MovieFlix"
       },
       "image": {
-        "@id": "https://movieflix.stream/#logo"
+        "@id": SITE_URL + "/#logo"
       },
       // MovieFlix's official channels: confirms to Google which "MovieFlix" this is.
       "sameAs": [
         "https://t.me/movieflixmovieflix",
         "https://discord.gg/yMpRwYkknz"
-      ]
-    },
-    {
-      "@type": "SiteNavigationElement",
-      "@id": "https://movieflix.stream/#navigation",
-      "name": ["Home", "Movies", "TV Shows", "Download App", "Classics"],
-      "url": [
-        "https://movieflix.stream/home",
-        "https://movieflix.stream/browse/movie",
-        "https://movieflix.stream/browse/tv",
-        "https://movieflix.stream/download",
-        "https://movieflix.stream/classics"
       ]
     }
   ]
@@ -169,29 +124,13 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Canonical, Open Graph and Twitter tags come from each page's metadata
-            (Next.js). Hard-coded copies here used to mark every page as a
-            duplicate of the homepage. */}
-
-        {/* Schema Markup (JSON-LD) for Google Search Engine */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdWebsite) }}
-        />
-
-
-        {/* Favicon & Web App Icons */}
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
-        <link rel="alternate icon" href="/favicon.ico?v=3" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
-        <link rel="manifest" href="/manifest.json" />
-
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLdWebsite) }} />
 
         {/* Cloudflare Turnstile & CDN Preconnect */}
         <link rel="preconnect" href="https://challenges.cloudflare.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://image.tmdb.org" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://image.tmdb.org" />
         {/* No crossOrigin: the player iframe loads with a normal (credentialed) request, so only a plain preconnect is reused. */}
         <link rel="preconnect" href="https://vidbolt.pro" />
         

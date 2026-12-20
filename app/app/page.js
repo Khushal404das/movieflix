@@ -96,23 +96,14 @@ export default function AppPage() {
         {/* Hero Title Header */}
         <section className="landing-hero-section">
           <h1 className="landing-main-title">
-            Watch Movies & Series Free – Everything You{" "}
+            Movies & series you{" "}
             <GradientText colors={["#e50914", "#ff6a3d", "#ff2d55"]} animationSpeed={6} className="landing-love-gradient">
               Love
             </GradientText>
           </h1>
           <p className="landing-subtitle">
-            Unlimited Movies & TV Series on your Web browser, Android phone, or iOS device. Completely free forever.
+            Watch free in your browser or get the app for Android and iOS. No account required.
           </p>
-
-          {/* Feature Badges */}
-          <div className="landing-feature-pills">
-            <span className="f-pill">4K Ultra HD</span>
-            <span className="f-pill active">HD Content</span>
-            <span className="f-pill">Vidbolt Pro Engine</span>
-            <span className="f-pill">Multi-Audio & Dubs</span>
-            <span className="f-pill">Zero Subscription</span>
-          </div>
 
           {/* Main CTA Button */}
           <div className="landing-cta-box">
@@ -132,7 +123,7 @@ export default function AppPage() {
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
                 </svg>
-                <span>LAUNCH WEB APP</span>
+                <span>START WATCHING</span>
               </StarBorder>
               <a
                 href="/api/download"

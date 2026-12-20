@@ -1,7 +1,6 @@
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { getTitleForPage } from "@/lib/tmdb";
-import { titleMetadata, playPath } from "@/lib/seo";
-import { cameFromInsideSite } from "@/lib/fromSite";
+import { titleMetadata } from "@/lib/seo";
 import TitlePage from "@/components/TitlePage";
 
 export const dynamic = "force-dynamic";
@@ -12,15 +11,8 @@ export async function generateMetadata({ params }) {
   return titleMetadata("tv", d);
 }
 
-// Clicks inside the site open the player directly; everyone else (search
-// engines, visitors from Google) sees the show's page with its seasons.
-export default async function TvPage({ params, searchParams }) {
-  if (cameFromInsideSite()) {
-    const season = Number.parseInt(searchParams?.season, 10) || 1;
-    const episode = Number.parseInt(searchParams?.episode, 10) || 1;
-    redirect(playPath("tv", params.id, season, episode));
-  }
-
+// Every link to the canonical title has the same destination. Play is explicit.
+export default async function Title({ params }) {
   const d = await getTitleForPage("tv", params.id);
   if (!d) notFound();
   return <TitlePage type="tv" d={d} />;

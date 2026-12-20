@@ -12,7 +12,7 @@ const FEATURES = [
   { title: "Your watchlist", text: "Save titles to My List and pick up later." },
   { title: "Backup servers", text: "If one player fails, the next one starts by itself." },
   { title: "Multi-audio", text: "Hindi, English and other audio tracks where available." },
-  { title: "Free account", text: "Sign in with Google or email. No subscription." },
+  { title: "Optional account", text: "Sign in with Google or email. No subscription." },
 ];
 
 export default function MemberFeatures() {
@@ -21,9 +21,9 @@ export default function MemberFeatures() {
 
   return (
     <section className="member-features" aria-labelledby="member-features-title">
-      <div className="section-label-tag">FREE ACCOUNT</div>
+      <div className="section-label-tag">EXPLORE MOVIEFLIX</div>
       <h2 id="member-features-title" className="section-title">
-        What you get when you sign in
+        What you can watch for free
       </h2>
 
       <ul className="member-features-grid">
@@ -43,7 +43,7 @@ export default function MemberFeatures() {
       </ul>
 
       <button type="button" className="member-features-cta" onClick={() => openAuthModal("signin")}>
-        Sign in free
+        Sign in to your account
       </button>
     </section>
   );

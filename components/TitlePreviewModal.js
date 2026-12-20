@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { playPath } from "@/lib/paths";
 import { useRouter } from "next/navigation";
 
 const AUDIO_LANGUAGES = [
@@ -209,7 +210,7 @@ export default function TitlePreviewModal() {
     (v) => v.site === "YouTube" && (v.type === "Trailer" || v.type === "Teaser")
   );
 
-  const targetHref = `/${type}/${id}`;
+  const targetHref = playPath(type, id);
 
   const availableSeasons = (details?.seasons || []).filter(
     (s) => s.season_number > 0
@@ -283,7 +284,9 @@ export default function TitlePreviewModal() {
 
           {/* Title Treatment and Action Controls Layer */}
           <div className="previewModal--player-titleTreatmentWrapper">
-            <h2 className="previewModal-title-text">{title}</h2>
+            <h2 className="previewModal-title-text">
+              <Link prefetch={false} href={`/${type}/${id}`} onClick={handleClose}>{title}</Link>
+            </h2>
 
             <div className="buttonControls--container">
               {/* Play Button - White Pill with Icon */}
@@ -433,7 +436,7 @@ export default function TitlePreviewModal() {
                       className="episode-item-row"
                       onClick={() => {
                         handleClose();
-                        router.push(`/${type}/${id}?season=${selectedSeason}&episode=${ep.episode_number}`);
+                        router.push(playPath(type, id, selectedSeason, ep.episode_number));
                       }}
                     >
                       <div className="episode-index-num">{ep.episode_number}</div>

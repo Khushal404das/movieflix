@@ -4,13 +4,15 @@ import { film, poster } from "@/lib/archive";
 import WatchlistButton from "@/components/WatchlistButton";
 import CinemaPlayer from "@/components/CinemaPlayer";
 
+import { pageMetadata, clip, jsonLdString, SITE_URL } from "@/lib/seo";
+
+const filmPath = (id) => `/classics/${encodeURIComponent(id)}`;
 export async function generateMetadata({ params }) {
   const f = await film(params.id);
-  return {
-    title: f ? `${f.title} – Classic Film` : "Classic Movie",
-    description: f?.description?.slice(0, 160) || "Watch free classic public domain films in full length.",
-    alternates: { canonical: `/classics/${params.id}` }
-  };
+  if (!f) return { title: "Film not found", robots: { index: false } };
+  return pageMetadata(filmPath(f.id), `${f.title}${f.year ? ` (${f.year})` : ""} – Classic Film`,
+    clip(f.description || `Explore ${f.title} from the Internet Archive film collection.`, 158),
+    { url: poster(f.id), alt: f.title });
 }
 
 export default async function Player({ params }) {
@@ -19,6 +21,11 @@ export default async function Player({ params }) {
 
   return (
     <div className="title-detail-view">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString({
+        "@context": "https://schema.org", "@type": "Movie", name: f.title,
+        url: SITE_URL + filmPath(f.id), description: f.description || undefined,
+        image: poster(f.id), sameAs: `https://archive.org/details/${encodeURIComponent(f.id)}`,
+      }) }} />
       <div className="detail-container">
         <div className="player-wrapper">
           <div className="player-topbar">

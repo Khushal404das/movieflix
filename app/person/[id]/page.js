@@ -153,6 +153,7 @@ export default async function PersonPage({ params }) {
           <FaqList faqs={faqs} />
         </section>
       )}
+      <p className="catalog-source"><a href={`https://www.themoviedb.org/person/${p.id}`}>Biography and credits on TMDB</a></p>
     </main>
   );
 }

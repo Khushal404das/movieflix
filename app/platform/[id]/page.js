@@ -1,9 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getDiscover, getGenreList } from "@/lib/tmdb";
+import { getDiscover, getGenreList, REGION } from "@/lib/tmdb";
 import PlatformPageClient from "./PlatformPageClient";
 import InfinitePlatformGrid from "@/components/InfinitePlatformGrid";
+
+import { catalogPage, catalogPath } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/seo";
+import CatalogIndex from "@/components/CatalogIndex";
 
 // TMDB watch provider IDs & brand info
 const PLATFORM_MAP = {
@@ -26,27 +30,39 @@ const ID_TO_KEY = Object.fromEntries(
   Object.entries(PLATFORM_MAP).map(([k, v]) => [String(v.id), k])
 );
 
-export async function generateMetadata({ params, searchParams }) {
-  const key = ID_TO_KEY[params.id] || params.id;
-  const platform = PLATFORM_MAP[key];
-  if (!platform) return { title: "Platform" };
-  const mediaType = searchParams?.media === "tv" ? "TV Shows" : "Movies";
+const SORT_OPTIONS = [
+  { value: "popularity.desc", label: "Most popular" },
+  { value: "vote_average.desc", label: "Highest rated" },
+  { value: "primary_release_date.desc", label: "Newest first" },
+  { value: "primary_release_date.asc", label: "Oldest first" },
+];
+
+function queryFor(id, searchParams) {
+  const platform = Object.hasOwn(ID_TO_KEY, id) ? ID_TO_KEY[id] : id;
+  if (!Object.hasOwn(PLATFORM_MAP, platform)) notFound();
+  const genre = searchParams.genre || "";
+  if (genre && (typeof genre !== "string" || !/^\d+$/.test(genre))) notFound();
+  const sort = SORT_OPTIONS.find((s) => s.value === searchParams.sort)?.value || "popularity.desc";
+  const type = searchParams.media === "tv" ? "tv" : "movie";
+  return { platform, type, genre, sort, page: catalogPage(searchParams.page) };
+}
+
+export function generateMetadata({ params, searchParams }) {
+  const query = queryFor(params.id, searchParams);
+  const { platform, type, page, genre, sort } = query;
+  const label = `${type === "tv" ? "TV Shows" : "Movies"} on ${PLATFORM_MAP[platform].name} (${REGION})`;
+  const suffix = page > 1 ? ` – Page ${page}` : "";
   return {
-    title: `${platform.name} — ${mediaType}`,
-    description: `Browse ${mediaType} available on ${platform.name} on MovieFlix.`,
-    alternates: { canonical: `/platform/${params.id}${searchParams?.media === "tv" ? "?media=tv" : ""}` },
+    ...pageMetadata(catalogPath(query), label + suffix,
+      `Explore ${label}${suffix}. Browse titles by genre, check cast and release dates, and compare viewing options.`),
+    ...(genre || sort !== "popularity.desc" ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
 export default async function PlatformPage({ params, searchParams }) {
-  const key = ID_TO_KEY[params.id] || params.id;
-  const platform = PLATFORM_MAP[key];
-  if (!platform) notFound();
-
-  const mediaType = searchParams?.media === "tv" ? "tv" : "movie";
-  const genre     = searchParams?.genre  || "";
-  const sort      = searchParams?.sort   || "popularity.desc";
-  const page      = Number(searchParams?.page) || 1;
+  const query = queryFor(params.id, searchParams);
+  const { type: mediaType, genre, sort, page } = query;
+  const platform = PLATFORM_MAP[query.platform];
 
   const [genres, discoverData] = await Promise.all([
     getGenreList(mediaType),
@@ -56,12 +72,8 @@ export default async function PlatformPage({ params, searchParams }) {
   const items      = discoverData.results || [];
   const totalPages = Math.min(discoverData.total_pages || 1, 500);
 
-  const SORT_OPTIONS = [
-    { value: "popularity.desc",     label: "Most popular" },
-    { value: "vote_average.desc",   label: "Highest rated" },
-    { value: "primary_release_date.desc", label: "Newest first" },
-    { value: "primary_release_date.asc",  label: "Oldest first" },
-  ];
+  if (page > totalPages || (genre && genres.length && !genres.some((g) => String(g.id) === genre))) notFound();
+  const heading = `${platform.name} — ${mediaType === "tv" ? "TV Shows" : "Movies"}${page > 1 ? ` – Page ${page}` : ""}`;
 
   return (
     <main className="platform-page">
@@ -88,17 +100,20 @@ export default async function PlatformPage({ params, searchParams }) {
             {mediaType === "tv" ? "TV CATALOG" : "MOVIE CATALOG"}
           </p>
           <h1 className="platform-page-title">
-            {platform.name} — {mediaType === "tv" ? "TV Shows" : "Movies"}
+            {heading}
           </h1>
           <p className="platform-page-subtitle">
-            {mediaType === "tv" ? "TV shows" : "Movies"} that list this provider in the catalog.
+            Provider listings for {REGION} from JustWatch via TMDB. Availability may change.{" "}
+            <Link prefetch={false} href={catalogPath({ platform: query.platform, type: mediaType === "tv" ? "movie" : "tv" })}>
+              Browse {mediaType === "tv" ? "movies" : "TV shows"} →
+            </Link>
           </p>
         </div>
       </div>
 
       {/* ── Filter Bar (client) ── */}
       <PlatformPageClient
-        platformId={params.id}
+        platformId={query.platform}
         currentMedia={mediaType}
         currentSort={sort}
         currentGenre={genre}
@@ -109,6 +124,7 @@ export default async function PlatformPage({ params, searchParams }) {
 
       {/* ── Infinite Scroll Grid ── */}
       <InfinitePlatformGrid
+        key={catalogPath(query)}
         initialItems={items}
         initialPage={page}
         totalPages={totalPages}
@@ -116,8 +132,9 @@ export default async function PlatformPage({ params, searchParams }) {
         mediaType={mediaType}
         genre={genre}
         sort={sort}
-        platformId={params.id}
+        platformId={query.platform}
       />
+      <CatalogIndex name={heading} items={items} query={query} />
     </main>
   );
 }

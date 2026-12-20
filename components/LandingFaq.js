@@ -6,12 +6,16 @@ import FaqList, { faqPageJsonLd } from "@/components/FaqList";
 
 const FAQS = [
   {
+    q: "What is MovieFlix?",
+    a: "MovieFlix is a movie and TV catalog with a browser player. Browse by genre, year or original language, then check the cast, episode guide and regional streaming options for a title.",
+  },
+  {
     q: "Is MovieFlix free to use?",
-    a: "Yes. Browsing and watching on MovieFlix is free, with no subscription and no payment details.",
+    a: "Yes. You can browse MovieFlix and open the player for free. Other services listed on title pages set their own prices.",
   },
   {
     q: "Do I need an account to watch?",
-    a: "No account is needed to browse or press Play. A free account (Google or email) adds My List and keeps your Continue Watching progress.",
+    a: "No. Choose Continue as guest or close the welcome window. MovieFlix remembers that choice in this browser until you clear site data. You can still sign in from the menu.",
   },
   {
     q: "Which devices does MovieFlix work on?",
@@ -27,7 +31,7 @@ const FAQS = [
   },
   {
     q: "Can I watch in Hindi or other languages?",
-    a: "Many titles have several audio tracks, including Hindi and English. Choose the language from the player's audio or settings menu while the title plays.",
+    a: "The Hindi movie list shows films originally made in Hindi. To check for a Hindi dub or subtitles on another film, open the player’s audio and subtitle controls. Options vary by title.",
   },
   {
     q: "How can I request a movie or report a problem?",

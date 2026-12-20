@@ -4,37 +4,35 @@ import { getDiscover, getGenreList } from "@/lib/tmdb";
 import { genreCollection, LEGACY_GENRE_PATHS } from "@/lib/collections.mjs";
 import InfinitePlatformGrid from "@/components/InfinitePlatformGrid";
 
+import { catalogPage, catalogPath } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/seo";
+import CatalogIndex from "@/components/CatalogIndex";
+
+function queryFor(type, searchParams) {
+  if (!["movie", "tv"].includes(type)) notFound();
+  const page = catalogPage(searchParams.page);
+  const genre = searchParams.genre || "";
+  if (genre && (typeof genre !== "string" || !/^\d+$/.test(genre))) {
+    const legacy = String(genre).toLowerCase();
+    permanentRedirect(Object.hasOwn(LEGACY_GENRE_PATHS, legacy) ? LEGACY_GENRE_PATHS[legacy] : `/browse/${type}`);
+  }
+  return { type, genre, page };
+}
+
 export async function generateMetadata({ params, searchParams }) {
-  const isTv = params.type === "tv";
-  const genre = searchParams?.genre || "";
-  const page = Number(searchParams?.page) || 1;
-  const genreName = genre
-    ? (await getGenreList(isTv ? "tv" : "movie")).find((g) => String(g.id) === String(genre))?.name
-    : "";
-  const kind = isTv ? "TV & Web Series" : "Movies";
-  const qs = new URLSearchParams({ ...(genre ? { genre } : {}), ...(page > 1 ? { page: String(page) } : {}) }).toString();
-  // A genre that has its own /watch list: that list is the page search engines should show.
-  const list = genre ? genreCollection(isTv ? "tv" : "movie", genre) : null;
-  return {
-    title: genreName ? `${genreName} ${kind}` : `Browse ${kind}`,
-    description: genreName
-      ? `Browse popular ${genreName.toLowerCase()} ${isTv ? "TV shows and web series" : "movies"} on MovieFlix, sorted by popularity.`
-      : `Browse the most popular ${isTv ? "TV shows and web series" : "movies"} on MovieFlix, filterable by genre.`,
-    alternates: { canonical: list ? `/watch/${list.slug}` : `/browse/${params.type}${qs ? `?${qs}` : ""}` },
-  };
+  const query = queryFor(params.type, searchParams);
+  const { type, genre, page } = query;
+  const genreName = genre && (await getGenreList(type)).find((g) => String(g.id) === genre)?.name;
+  const kind = type === "tv" ? "TV Shows & Web Series" : "Movies";
+  const heading = genreName ? `${genreName} ${kind}` : `Popular ${kind}`;
+  return pageMetadata(catalogPath(query), heading + (page > 1 ? ` – Page ${page}` : ""),
+    `Browse ${heading} on MovieFlix${page > 1 ? `, page ${page}` : ""}. Explore titles by popularity, view cast details and check streaming options.`);
 }
 
 export default async function Browse({ params, searchParams }) {
-  const { type } = params;
-  if (!["movie", "tv"].includes(type)) notFound();
-
-  const page = Number(searchParams.page) || 1;
-  const genre = searchParams.genre || "";
-
-  // Old links used genre words (?genre=horror), which TMDB doesn't understand.
-  if (genre && !/^\d+$/.test(genre)) {
-    permanentRedirect(LEGACY_GENRE_PATHS[String(genre).toLowerCase()] || `/browse/${type}`);
-  }
+  const query = queryFor(params.type, searchParams);
+  const { type, page, genre } = query;
+  const list = genre && genreCollection(type, genre);
 
   const [genres, discoverData] = await Promise.all([
     getGenreList(type),
@@ -44,13 +42,8 @@ export default async function Browse({ params, searchParams }) {
   const items = discoverData.results || [];
   const totalPages = Math.min(discoverData.total_pages || 1, 500);
 
-  const buildUrl = (targetPage = 1, targetGenre = genre) => {
-    const sp = new URLSearchParams();
-    if (targetGenre && targetGenre !== "all") sp.set("genre", targetGenre);
-    if (targetPage > 1) sp.set("page", targetPage);
-    const qs = sp.toString();
-    return `/browse/${type}${qs ? `?${qs}` : ""}`;
-  };
+  if (page > totalPages || (genre && genres.length && !genres.some((g) => String(g.id) === genre))) notFound();
+  const buildUrl = (page, genre) => catalogPath({ type, page, genre });
 
   const activeGenreName = genres.find((g) => String(g.id) === String(genre) || g.name === genre)?.name;
   const pageTitle = activeGenreName
@@ -61,7 +54,11 @@ export default async function Browse({ params, searchParams }) {
     <main className="container-page">
       <div className="page-header-block">
         <div className="page-header-text">
-          <h1 className="page-title">{pageTitle}</h1>
+          <h1 className="page-title">{pageTitle}{page > 1 ? ` – Page ${page}` : ""}</h1>
+          <p className="page-subtitle">
+            {list ? <Link prefetch={false} href={`/watch/${list.slug}`}>Explore the top 10 {list.label} →</Link>
+              : <Link prefetch={false} href="/watch">Explore lists by genre, year and language →</Link>}
+          </p>
         </div>
       </div>
 
@@ -89,6 +86,7 @@ export default async function Browse({ params, searchParams }) {
 
       {/* Infinite Scroll Media Grid */}
       <InfinitePlatformGrid
+        key={catalogPath(query)}
         initialItems={items}
         initialPage={page}
         totalPages={totalPages}
@@ -98,6 +96,7 @@ export default async function Browse({ params, searchParams }) {
         sort="popularity.desc"
         platformId=""
       />
+      <CatalogIndex name={pageTitle} items={items} query={query} />
     </main>
   );
 }

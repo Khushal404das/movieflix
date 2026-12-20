@@ -8,13 +8,13 @@
 // <lastmod>: these pages have no reliable "last changed" date, and Google
 // ignores sitemaps whose dates are all the same.
 //
-// Never fails the build: if TMDB can't be reached, the existing file is kept.
+// Reuse previously generated entity URLs when TMDB is unavailable.
 
-import { existsSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, renameSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { COLLECTIONS } from "../lib/collections.mjs";
 
-const SITE_URL = "https://movieflix.stream";
+import { SITE_URL } from "../lib/site.mjs";
 // Same default key as lib/tmdb.js.
 const KEY = process.env.TMDB_API_KEY || "844dba0bfd8f3a4f3799f6130ef9e335";
 const OUT = fileURLToPath(new URL("../public/sitemap.xml", import.meta.url));
@@ -57,18 +57,19 @@ const tmdb = async (path, page) => (await get(path, `&page=${page}`))?.results |
 const pages = [
   "/",
   "/home",
+  "/about",
   "/browse/movie",
   "/browse/tv",
   "/classics",
   "/watch",
   ...COLLECTIONS.map((c) => `/watch/${c.slug}`),
-  ...PLATFORMS.map((p) => `/platform/${p}`),
+  ...PLATFORMS.flatMap((p) => [`/platform/${p}`, `/platform/${p}?media=tv`]),
 ];
 
 const requests = [];
 for (const [type, path, count] of LISTS) {
   for (let page = 1; page <= count; page++) {
-    requests.push(tmdb(path, page).then((results) => results.map((r) => [type, r.id])));
+    requests.push(tmdb(path, page).then((results) => results.filter((r) => !r.adult).map((r) => [type, r.id])));
   }
 }
 const seen = new Set();
@@ -110,16 +111,27 @@ for (let page = 1; page <= PEOPLE_PAGES; page++) {
   }
 }
 
-if (titles === 0 && existsSync(OUT)) {
-  console.warn("build-sitemap: TMDB returned no titles; keeping the existing public/sitemap.xml");
-} else {
-  const xml =
-    '<?xml version="1.0" encoding="UTF-8"?>\n' +
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    pages.map((p) => `  <url><loc>${SITE_URL}${p === "/" ? "" : p}</loc></url>`).join("\n") +
-    "\n</urlset>\n";
-  writeFileSync(OUT, xml);
-  console.log(
-    `build-sitemap: wrote ${pages.length} URLs (${titles} title, ${seasons} season and ${people} person pages) to public/sitemap.xml`
-  );
+// Retain the last successful batch for a section if a partial API outage
+// would otherwise remove most of its links. Static routes always refresh.
+const previous = existsSync(OUT) ? readFileSync(OUT, "utf8") : "";
+const oldPaths = [...previous.matchAll(/<loc>([^<]+)<\/loc>/g)]
+  .map(([, loc]) => new URL(loc).pathname);
+for (const section of [/^\/(movie|tv)\/\d+$/, /^\/tv\/\d+\/season\/\d+$/, /^\/person\/\d+$/]) {
+  const old = oldPaths.filter(path => section.test(path));
+  const fresh = pages.filter(path => section.test(path));
+  if (fresh.length < old.length * 0.75) {
+    console.warn("Sitemap data incomplete, retaining previous URLs for", section);
+    pages.push(...old);
+  }
 }
+
+const urls = [...new Set(pages)].map(path => new URL(path, SITE_URL).href.replaceAll("&", "&amp;"));
+const xml = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...urls.map(url => `  <url><loc>${url}</loc></url>`),
+  "</urlset>", "",
+].join("\n");
+writeFileSync(OUT + ".tmp", xml);
+renameSync(OUT + ".tmp", OUT);
+console.log(`Sitemap ready with ${urls.length} URLs. Retrieved ${titles} titles, ${seasons} seasons and ${people} people.`);

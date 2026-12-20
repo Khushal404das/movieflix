@@ -45,7 +45,7 @@ export default function HomeAnnouncement() {
             className="community-link home-announcement-btn home-announcement-btn--telegram"
           >
             <TelegramIcon size={16} />
-            <span>Join Telegram</span>
+            <span><span className="community-verb">Join </span>Telegram</span>
           </a>
         )}
         <a
@@ -55,7 +55,7 @@ export default function HomeAnnouncement() {
           className="community-link home-announcement-btn home-announcement-btn--discord"
         >
           <DiscordIcon size={16} />
-          <span>Join Discord</span>
+          <span><span className="community-verb">Join </span>Discord</span>
         </a>
         <Link prefetch={false} href="/app" className="home-announcement-btn">
           Get the app

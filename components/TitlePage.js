@@ -2,6 +2,7 @@ import Link from "next/link";
 import { img } from "@/lib/tmdb";
 import {
   titleJsonLd,
+  longDate,
   titleFaqs,
   titleTrail,
   whereToWatch,
@@ -14,17 +15,6 @@ import {
 import { COLLECTIONS } from "@/lib/collections.mjs";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqList from "@/components/FaqList";
-
-// Server-rendered page about one movie or TV show: what search engines and
-// visitors arriving from search see at /movie/[id] and /tv/[id]. Clicks
-// inside the site still go straight to the player (see app/movie/[id]/page.js).
-
-function formatDate(s) {
-  if (!s) return null;
-  const d = new Date(s);
-  if (Number.isNaN(d.getTime())) return null;
-  return d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
-}
 
 function hoursMinutes(min) {
   if (!min) return null;
@@ -50,8 +40,10 @@ export default function TitlePage({ type, d }) {
     .slice(0, 12);
   const rating = d.vote_count > 0 && d.vote_average > 0 ? Number(d.vote_average).toFixed(1) : null;
 
+  const release = isTv ? d.first_air_date : d.release_date;
+  const upcoming = release > new Date().toISOString().slice(0, 10);
   const facts = [
-    [isTv ? "First aired" : "Release date", formatDate(isTv ? d.first_air_date : d.release_date)],
+    [upcoming ? "Scheduled release" : isTv ? "First aired" : "Release date", longDate(release)],
     !isTv && ["Runtime", hoursMinutes(d.runtime)],
     isTv && ["Seasons", d.number_of_seasons],
     isTv && ["Episodes", d.number_of_episodes],
@@ -70,7 +62,7 @@ export default function TitlePage({ type, d }) {
       c.type === type &&
       ((c.params.with_genres && genres.some((g) => g.id === c.params.with_genres) && !c.params.with_original_language) ||
         (c.params.with_original_language === d.original_language && (!c.params.with_genres || genres.some((g) => g.id === c.params.with_genres))) ||
-        String(c.params.primary_release_year || c.params.first_air_date_year || "") === year)
+        (year && String(c.params.primary_release_year || c.params.first_air_date_year) === year))
   ).slice(0, 8);
 
   return (
@@ -84,7 +76,7 @@ export default function TitlePage({ type, d }) {
       <section className="tp-hero">
         {poster && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img className="tp-poster" src={poster} alt={`${name} poster`} width={300} height={450} />
+          <img fetchPriority="high" className="tp-poster" src={poster} alt={`${name} poster`} width={300} height={450} />
         )}
 
         <div className="tp-main">
@@ -128,6 +120,10 @@ export default function TitlePage({ type, d }) {
 
           <h2 className="tp-h2">Where to watch {name}</h2>
           <p className="tp-overview">{whereToWatch(type, d)}</p>
+          <p className="catalog-source">
+            <a href={`https://www.themoviedb.org/${type}/${d.id}`}>Title details on TMDB</a>
+            {" · "}<a href={`https://www.themoviedb.org/${type}/${d.id}/watch`}>JustWatch listings via TMDB</a>
+          </p>
 
           <h2 className="tp-h2">Overview</h2>
           <p className="tp-overview">{d.overview || "No description is available for this title yet."}</p>

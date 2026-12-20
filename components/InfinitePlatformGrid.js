@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
+import { catalogPath } from "@/lib/catalog";
 import { TmdbCard } from "@/components/Card";
 
 export default function InfinitePlatformGrid({
@@ -76,7 +77,7 @@ export default function InfinitePlatformGrid({
   // IntersectionObserver to auto-load when scrolling down
   useEffect(() => {
     const sentinel = sentinelRef.current;
-    if (!sentinel) return;
+    if (!sentinel || !("IntersectionObserver" in window)) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -90,6 +91,8 @@ export default function InfinitePlatformGrid({
     observer.observe(sentinel);
     return () => observer.disconnect();
   }, [loadMore, hasMore]);
+
+  const pageHref = n => catalogPath({ type: mediaType, platform: platformId, genre, sort, page: n });
 
   return (
     <div className="infinite-platform-wrapper">
@@ -117,6 +120,17 @@ export default function InfinitePlatformGrid({
           <div className="infinite-spinner" />
           <span className="infinite-loader-text">Loading more titles...</span>
         </div>
+      )}
+
+      {/* Render ordinary links before JS runs, then advance Next with the loaded batch. */}
+      {maxPages > 1 && (
+        <nav className="pagination-bar" aria-label="Catalog pages">
+          {initialPage > 1 && <Link prefetch={false} className="page-btn ghost" rel="prev" href={pageHref(initialPage - 1)}>← Previous</Link>}
+          <span className="page-indicator" aria-current="page">
+            {page === initialPage ? `Page ${page}` : `Pages ${initialPage}–${page}`}
+          </span>
+          {hasMore && <Link prefetch={false} className="page-btn primary" rel="next" href={pageHref(page + 1)}>Next →</Link>}
+        </nav>
       )}
 
       {/* Reached End of Catalog */}

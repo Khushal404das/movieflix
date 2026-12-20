@@ -1,14 +1,16 @@
-const PRIVATE = ["/api/", "/verify", "/verify2"];
+import { SITE_URL } from "@/lib/site.mjs";
+
+const PRIVATE = ["/api/", "/verify"];
 
 export default function robots() {
   return {
     rules: [
       {
-        // Google and Bing may fetch /play so they can see its noindex tag.
+        // Google and Bing may fetch /play and verification pages so they can see their noindex tags.
         // /list and /profile are crawlable so search engines can read their noindex tag.
         userAgent: ["Googlebot", "Bingbot"],
         allow: "/",
-        disallow: PRIVATE,
+        disallow: ["/api/"],
       },
       {
         // Amazonbot made 43k requests in a week (mostly /play) and sends no visitors.
@@ -22,7 +24,6 @@ export default function robots() {
         disallow: [...PRIVATE, "/play"],
       },
     ],
-    sitemap: "https://movieflix.stream/sitemap.xml",
-    host: "https://movieflix.stream",
+    sitemap: SITE_URL + "/sitemap.xml",
   };
 }

@@ -11,7 +11,7 @@ import {
 } from "@/lib/tmdb";
 
 import { preload } from "react-dom";
-import { SITE_OG_IMAGE } from "@/lib/seo";
+import { collectionSchema, jsonLdString, pageMetadata, titlePath } from "@/lib/seo";
 import NetflixBillboard from "@/components/NetflixBillboard";
 import NetflixRow from "@/components/NetflixRow";
 import ContinueWatching from "@/components/ContinueWatching";
@@ -20,19 +20,10 @@ import HomeAnnouncement from "@/components/HomeAnnouncement";
 
 export const revalidate = 1800; // 30 minutes dynamic caching
 
-export const metadata = {
-  title: "Watch Trending Movies, Series & Anime Online",
-  description: "Browse and stream trending HD movies, top TV shows, K-dramas, and dubbed anime on MovieFlix. Fast streaming with no subscription.",
-  alternates: {
-    canonical: "https://movieflix.stream/home",
-  },
-  openGraph: {
-    title: "Watch Trending Movies, Series & Anime Online | MovieFlix",
-    description: "Browse and stream trending HD movies, top TV shows, K-dramas, and dubbed anime on MovieFlix.",
-    url: "https://movieflix.stream/home",
-    images: [SITE_OG_IMAGE],
-  }
-};
+export const metadata = pageMetadata(
+  "/home", "Trending Movies, TV Shows & Anime",
+  "See this week’s trending films and TV shows. Explore new releases, anime and Korean dramas, then open a title for its cast, synopsis and viewing options."
+);
 
 export default async function StreamingHome() {
   // Fetch real dynamic categories concurrently from TMDB
@@ -89,9 +80,15 @@ export default async function StreamingHome() {
   const heroImage = billboardItem?.backdrop || billboardItem?.poster;
   if (heroImage) preload(heroImage, { as: "image", fetchPriority: "high" });
 
+  const weekly = [...trendingMovies.slice(0, 10), ...trendingSeries.slice(0, 10)];
+  const schema = collectionSchema("/home", "Trending movies and TV shows", weekly.map(item => ({
+    name: item.title, href: titlePath(item.type, item.id),
+  })));
+
   return (
-    <div className="netflix-home-view">
-      {/* 1. Giant Netflix / NetMirror Hero Billboard with auto-rotation & OTT badges */}
+    <main className="netflix-home-view">
+      <h1 className="catalog-heading">Trending movies and TV shows</h1>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(schema) }} />
       {billboardItem && (
         <NetflixBillboard
           item={billboardItem}
@@ -110,18 +107,18 @@ export default async function StreamingHome() {
         {/* Studios & Platforms */}
         <StudiosPlatformsRow />
 
-        {/* Top 10 Movies Today (Iconic Netflix Giant Numbers) */}
+        {/* Top 10 Movies This Week (Iconic Netflix Giant Numbers) */}
         <NetflixRow
-          title="Top 10 Movies Today"
+          title="Top 10 Movies This Week"
           items={trendingMovies.slice(0, 10)}
           isTop10={true}
           seeAllHref="/browse/movie"
         />
 
-        {/* Top 10 Series Today */}
+        {/* Top 10 Series This Week */}
         {trendingSeries?.length > 0 && (
           <NetflixRow
-            title="Top 10 Series Today"
+            title="Top 10 Series This Week"
             items={trendingSeries.slice(0, 10)}
             isTop10={true}
             seeAllHref="/browse/tv"
@@ -156,7 +153,7 @@ export default async function StreamingHome() {
           <NetflixRow
             title="Hindi Movies"
             items={hindiMovies.slice(0, 15)}
-            seeAllHref="/browse/movie"
+            seeAllHref="/watch/hindi-movies"
           />
         )}
 
@@ -165,7 +162,7 @@ export default async function StreamingHome() {
           <NetflixRow
             title="Hindi TV & Web Series"
             items={hindiSeries.slice(0, 15)}
-            seeAllHref="/browse/tv"
+            seeAllHref="/watch/hindi-web-series"
           />
         )}
 
@@ -184,7 +181,7 @@ export default async function StreamingHome() {
           <NetflixRow
             title="⚡ Popular Anime Series"
             items={animeTitles.slice(0, 15)}
-            seeAllHref="/browse/tv?genre=16"
+            seeAllHref="/watch/anime-series"
           />
         )}
 
@@ -193,7 +190,7 @@ export default async function StreamingHome() {
           <NetflixRow
             title="🌟 K-Drama & Asian Series"
             items={kDramaTitles.slice(0, 15)}
-            seeAllHref="/browse/tv?lang=ko"
+            seeAllHref="/watch/korean-dramas"
           />
         )}
 
@@ -208,14 +205,14 @@ export default async function StreamingHome() {
         <NetflixRow
           title="Action & Adrenaline"
           items={actionMovies.slice(0, 15)}
-          seeAllHref="/browse/movie?genre=28"
+          seeAllHref="/watch/action-movies"
         />
 
         {/* Sci-Fi & Cyberpunk Hits */}
         <NetflixRow
           title="Sci-Fi & Futuristic Worlds"
           items={sciFiMovies.slice(0, 15)}
-          seeAllHref="/browse/movie?genre=878"
+          seeAllHref="/watch/sci-fi-movies"
         />
 
         {/* Feel-Good Comedies */}
@@ -223,7 +220,7 @@ export default async function StreamingHome() {
           <NetflixRow
             title="Feel-Good Comedies"
             items={comedyMovies.slice(0, 15)}
-            seeAllHref="/browse/movie?genre=35"
+            seeAllHref="/watch/comedy-movies"
           />
         )}
 
@@ -232,7 +229,7 @@ export default async function StreamingHome() {
           <NetflixRow
             title="Romantic Movies"
             items={romanceMovies.slice(0, 15)}
-            seeAllHref="/browse/movie?genre=10749"
+            seeAllHref="/watch/romantic-movies"
           />
         )}
 
@@ -241,7 +238,7 @@ export default async function StreamingHome() {
           <NetflixRow
             title="Reality TV"
             items={realityShows.slice(0, 15)}
-            seeAllHref="/browse/tv?genre=10764"
+            seeAllHref="/watch/reality-tv-shows"
           />
         )}
 
@@ -250,19 +247,19 @@ export default async function StreamingHome() {
           <NetflixRow
             title="Documentaries"
             items={documentaryMovies.slice(0, 15)}
-            seeAllHref="/browse/movie?genre=99"
+            seeAllHref="/watch/documentary-movies"
           />
         )}
 
         {/* Top Rated Masterpieces */}
         <NetflixRow
-          title="Critically Acclaimed & Top Rated"
+          title="Top Rated on TMDB"
           items={topRatedMovies.slice(0, 15)}
           seeAllHref="/browse/movie"
         />
 
 
       </div>
-    </div>
+    </main>
   );
 }
