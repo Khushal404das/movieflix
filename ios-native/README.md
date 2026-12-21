@@ -6,7 +6,7 @@ The official MovieFlix app for Apple iOS (iPhone, iPad & Mac Catalyst), built wi
 - **App Name**: MovieFlix
 - **Bundle Identifier**: `com.movieflix.app`
 - **Target OS**: iOS 15.0+ (iPhone, iPad, Mac Catalyst)
-- **App URL**: `https://movieflix.movie-flix.workers.dev/home`
+- **App URL**: `https://movieflix.stream/home`
 - **Streaming Engine**: Vidbolt Pro with Multi-Audio (Hindi, English, Tamil, Telugu, etc.)
 - **Background Playback**: Enabled (`audio`, `processing`, `remote-notification`)
 

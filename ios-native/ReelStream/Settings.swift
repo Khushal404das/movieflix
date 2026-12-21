@@ -8,12 +8,12 @@ struct Cookie {
 let gcmMessageIDKey = "00000000000" // update this with actual ID if using Firebase 
 
 // URL for first launch
-let rootUrl = URL(string: "https://movieflix.movie-flix.workers.dev/home")!
+let rootUrl = URL(string: "https://movieflix.stream/home")!
 
 // allowed origin is for what we are sticking to pwa domain
 // This should also appear in Info.plist
 let allowedOrigins: [String] = [
-    "movieflix.movie-flix.workers.dev",
+    "movieflix.stream",
     "vidbolt.pro",
     "challenges.cloudflare.com"
 ]

@@ -49,9 +49,9 @@ class _PlayerScreenState extends State<PlayerScreen> {
       shortName: 'MovieFlix Web',
       getUrl: (type, id, s, e) {
         if (type == 'tv') {
-          return 'https://movieflix.movie-flix.workers.dev/tv/$id?season=$s&episode=$e&cinema=1&app=1';
+          return 'https://movieflix.stream/tv/$id?season=$s&episode=$e&cinema=1&app=1';
         }
-        return 'https://movieflix.movie-flix.workers.dev/movie/$id?cinema=1&app=1';
+        return 'https://movieflix.stream/movie/$id?cinema=1&app=1';
       },
     ),
     PlayerServer(
@@ -154,9 +154,9 @@ class _PlayerScreenState extends State<PlayerScreen> {
     final season = widget.season ?? 1;
     final episode = widget.episode ?? 1;
     if (type == 'tv') {
-      return 'https://movieflix.movie-flix.workers.dev/tv/$id?season=$season&episode=$episode';
+      return 'https://movieflix.stream/tv/$id?season=$season&episode=$episode';
     }
-    return 'https://movieflix.movie-flix.workers.dev/movie/$id';
+    return 'https://movieflix.stream/movie/$id';
   }
 
   void _initController() {

@@ -100,7 +100,7 @@
 	<true/>
 	<key>WKAppBoundDomains</key>
 	<array>
-		<string>movieflix.movie-flix.workers.dev</string>
+		<string>movieflix.stream</string>
 		<string>vidbolt.pro</string>
 	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
@@ -113,25 +113,25 @@
 	<array>
 		<dict>
 			<key>UIApplicationShortcutItemType</key>
-			<string>https://movieflix.movie-flix.workers.dev/home</string>
+			<string>https://movieflix.stream/home</string>
 			<key>UIApplicationShortcutItemTitle</key>
 			<string>Streaming Home</string>
 		</dict>
 		<dict>
 			<key>UIApplicationShortcutItemType</key>
-			<string>https://movieflix.movie-flix.workers.dev/browse/movie</string>
+			<string>https://movieflix.stream/browse/movie</string>
 			<key>UIApplicationShortcutItemTitle</key>
 			<string>Trending Movies</string>
 		</dict>
 		<dict>
 			<key>UIApplicationShortcutItemType</key>
-			<string>https://movieflix.movie-flix.workers.dev/browse/tv</string>
+			<string>https://movieflix.stream/browse/tv</string>
 			<key>UIApplicationShortcutItemTitle</key>
 			<string>TV &amp; Web Series</string>
 		</dict>
 		<dict>
 			<key>UIApplicationShortcutItemType</key>
-			<string>https://movieflix.movie-flix.workers.dev/list</string>
+			<string>https://movieflix.stream/list</string>
 			<key>UIApplicationShortcutItemTitle</key>
 			<string>My Watchlist</string>
 		</dict>
