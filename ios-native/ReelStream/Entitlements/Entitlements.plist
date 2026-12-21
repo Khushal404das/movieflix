@@ -6,8 +6,8 @@
 	<string>production</string>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>applinks:reelstream-production.up.railway.app</string>
-		<string>webcredentials:reelstream-production.up.railway.app</string>
+		<string>applinks:movieflix.stream</string>
+		<string>webcredentials:movieflix.stream</string>
 	</array>
 	<key>com.apple.security.app-sandbox</key>
 	<true/>
